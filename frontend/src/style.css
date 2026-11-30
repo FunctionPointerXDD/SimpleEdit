@@ -87,7 +87,7 @@ b { color: var(--primary-dark); }
 .panel.subtle p { margin: 0; color: var(--muted); }
 .panel.editor { flex: 1; min-height: 0; padding: 14px 20px; display: flex; flex-direction: column; gap: 10px; }
 .panel.editor.with-side { flex-direction: row; gap: 20px; }
-.editor-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+.editor-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; }
 .guide-line {
     min-height: 52px;
     display: flex; align-items: center; flex-wrap: wrap;
@@ -231,7 +231,7 @@ b { color: var(--primary-dark); }
 .player-stage {
     position: relative;
     flex: 1;
-    min-height: 160px;
+    min-height: 90px;
     background: #000;
     border-radius: 8px;
     overflow: hidden;
@@ -273,7 +273,7 @@ b { color: var(--primary-dark); }
     padding: 4px 8px;
 }
 .mark-card .label { font-size: 18px; color: var(--muted); margin-right: 10px; }
-.mark-card .value { font-size: 26px; font-weight: bold; font-variant-numeric: tabular-nums; }
+.mark-card .value { font-size: 26px; font-weight: bold; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mark-card .link { min-height: 28px; padding: 0; }
 
 /* ── 2단계: 이어 붙일 구간 ─────────────────────── */
@@ -281,24 +281,22 @@ b { color: var(--primary-dark); }
 .trim-editor .player-controls { gap: 8px; }
 .trim-editor .player-controls .btn.small { padding: 0 11px; }
 .trim-editor .btn.play { min-width: 110px; }
-.trim-editor .btn.mark { min-width: 160px; }
+.trim-editor .btn.mark { min-width: 160px; min-height: 64px; }
+.trim-editor .guide-line { min-height: 0; }
+.trim-editor .mark-card { padding: 2px 8px; }
 .trim-editor .mark-card .value { font-size: 24px; }
 .seg-side .seg-title { margin: 0; }
 .seg-side .hint { margin: 0; }
 .btn.add-seg, .btn.play-all { width: 100%; }
 .seg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; flex: 1; min-height: 0; overflow: auto; }
 .seg-list li.empty { color: var(--muted); font-size: 18px; }
-.seg-item {
-    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px 8px;
-    padding: 8px 4px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums;
-}
+.seg-item { display: flex; flex-direction: column; gap: 6px; padding: 10px 6px; border-bottom: 1px solid var(--line); }
 .seg-item.editing { background: #fffbeb; outline: 2px solid var(--end); border-radius: 6px; }
-.seg-info { display: flex; flex-direction: column; font-size: 18px; line-height: 1.25; }
-.seg-len { color: var(--muted); font-size: 16px; }
-.seg-move { display: flex; flex-direction: column; gap: 4px; }
-.seg-move .btn.small { min-height: 36px; padding: 0 8px; font-size: 16px; }
-.seg-actions { grid-column: 1 / -1; display: flex; gap: 6px; }
-.seg-actions .btn.small { flex: 1; min-height: 44px; padding: 0 6px; font-size: 18px; }
+.seg-head { display: flex; align-items: center; gap: 10px; }
+.seg-time { font-size: 19px; font-weight: bold; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.seg-len { color: var(--muted); font-size: 17px; padding-left: 44px; }
+.seg-actions { display: flex; gap: 6px; }
+.seg-actions .btn.small { flex: 1; min-width: 0; min-height: 44px; padding: 0 4px; font-size: 18px; }
 .seg-bands, .seg-cuts { position: absolute; inset: 0; }
 .seg-band {
     position: absolute; top: -6px; height: 14px; border-radius: 4px;
@@ -369,3 +367,34 @@ b { color: var(--primary-dark); }
 }
 .rect-lost { font-size: 17px; color: var(--end); }
 .rect-actions .btn:last-child:nth-child(4) { flex-basis: 100%; }
+
+/* ── 낮은 화면 ─────────────────────────────────────
+   노트북 1920×1080·150% 배율이면 창 안이 1280×645 정도라, 높이 720 이하에서는 여백·제목·요약을
+   줄여 한 화면에 들어가게 한다. 버튼 글자 22px·높이 56px 기준은 지킨다. 영상은 남는 높이만큼 줄어든다. */
+@media (max-height: 720px) {
+    :root { --btn-h: 56px; }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .topbar { padding: 6px 24px; }
+    .step-label { font-size: 24px; }
+    .step-dots li { padding: 4px 12px; font-size: 17px; }
+    .step-body { padding: 10px 20px; gap: 10px; }
+    .navbar { padding: 6px 24px; }
+    .panel { padding: 14px 22px; }
+    .panel.editor { padding: 10px 16px; }
+    .guide-line { min-height: 44px; padding: 6px 14px; font-size: 19px; }
+    .with-side .guide-line { min-height: 66px; }
+    .trim-editor .guide-line { min-height: 0; }
+    .guide { margin-bottom: 8px; font-size: 19px; }
+    .url-input { min-height: 60px; }
+    .loaded-card { margin-top: 10px; padding: 10px 18px; }
+    .loaded-title, .done-title { font-size: 22px; }
+    .summary { gap: 2px 20px; font-size: 19px; }
+    .name-input { min-height: 48px; }
+    .done-card { margin-top: 8px; padding: 8px 16px; }
+    .btn.big { min-height: 60px; }
+    .btn.huge { min-height: 68px; }
+    .save-actions { margin-top: 8px; }
+    .btn.mark { min-height: 60px; }
+    .modal { padding: 20px 26px; }
+    .pick-list { max-height: 46vh; }
+}

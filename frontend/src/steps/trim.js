@@ -1,7 +1,7 @@
 // 2단계: "여기서 시작"/"여기서 끝"으로 고른 부분을 [이 구간 넣기]로 하나씩 쌓아 이어 붙일 구간을 정한다.
-// 넣은 구간이 없으면 고른 부분 하나를 그대로 쓴다(처음엔 영상 전체). 목록 순서가 저장 순서이고
-// [위로]·[아래로]로 바꾼다. 겹치거나 맞닿은 구간은 넣을 때 하나로 합친다(state.putSegment).
-// [고치기]는 그 구간을 시작·끝 칸에 불러오고, [고친 구간 넣기]가 같은 자리를 바꾼다.
+// 넣은 구간이 없으면 고른 부분 하나를 그대로 쓴다(처음엔 영상 전체). 목록은 늘 시간 순서이고
+// 그 순서로 이어 붙인다. 겹치거나 맞닿은 구간은 넣을 때 하나로 합친다(state.putSegment).
+// [고치기]는 그 구간을 시작·끝 칸에 불러오고, [고친 구간 넣기]가 그 구간을 바꾼다.
 // 구간을 넣은 뒤 새로 고른 부분은 넣기 전까지 쓰지 않는다. 넣지 않은 채면 안내로 알린다.
 // 재생 막대에는 넣은 구간을 번호 띠로, 고르는 중인 부분을 옅은 띠로 보인다.
 
@@ -9,7 +9,7 @@ import {h} from '../ui/dom.js';
 import {createPlayer} from '../ui/player.js';
 import {createGuide} from '../ui/message.js';
 import {openVideo} from '../media/videoSource.js';
-import {state, checkRange, setRange, putSegment, moveSegment, totalLength, MAX_SEGMENTS} from '../state.js';
+import {state, checkRange, setRange, putSegment, totalLength, MAX_SEGMENTS} from '../state.js';
 import {formatClock, formatLength, roundTenth} from '../util/time.js';
 
 export const trimStep = {
@@ -112,14 +112,6 @@ export const trimStep = {
             update();
         }
 
-        function move(i, d) {
-            if (!moveSegment(i, d)) return;
-            if (editing === i) editing = i + d;
-            else if (editing === i + d) editing = i;
-            guide.set(`${i + 1}번 구간을 ${i + d + 1}번 자리로 옮겼습니다.`, 'success');
-            update();
-        }
-
         function remove(i) {
             state.segments.splice(i, 1);
             if (!state.segments.length) touched = true;
@@ -143,15 +135,12 @@ export const trimStep = {
                 list.replaceChildren(h('li.empty', {}, '구간을 넣지 않으면 위에서 고른 부분 하나만 씁니다.'));
                 return;
             }
-            const btn = (label, onclick, disabled = false) => h('button.btn.small', {type: 'button', onclick, disabled}, label);
+            const btn = (label, onclick) => h('button.btn.small', {type: 'button', onclick}, label);
             list.replaceChildren(...state.segments.map((s, i) => h(editing === i ? 'li.seg-item.editing' : 'li.seg-item', {},
-                h('span.badge', {}, String(i + 1)),
-                h('div.seg-info', {},
-                    h('span.seg-time', {}, `${formatClock(s.start)} ~ ${formatClock(s.end)}`),
-                    h('span.seg-len', {}, formatLength(s.end - s.start))),
-                h('div.seg-move', {},
-                    btn('▲ 위로', () => move(i, -1), i === 0),
-                    btn('▼ 아래로', () => move(i, 1), i === n - 1)),
+                h('div.seg-head', {},
+                    h('span.badge', {}, String(i + 1)),
+                    h('span.seg-time', {}, `${formatClock(s.start)} ~ ${formatClock(s.end)}`)),
+                h('div.seg-len', {}, `길이 ${formatLength(s.end - s.start)}`),
                 h('div.seg-actions', {},
                     btn('보기', () => player.playRange(s.start, s.end)),
                     editing === i ? btn('그만', stopEdit) : btn('고치기', () => edit(i)),

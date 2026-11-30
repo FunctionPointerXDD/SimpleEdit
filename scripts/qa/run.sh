@@ -48,4 +48,7 @@ for v in wide tall; do
   node "$qa/ui-mock.mjs" "$v" > "$cache/ui-$v.txt" 2>&1 || fail=1
   grep -v '^PASS' "$cache/ui-$v.txt" || true
 done
+# 노트북 1920×1080·150% 배율의 창 안 높이(약 645)에서도 겹침·버튼 줄을 확인
+VIEW_H=645 node "$qa/ui-mock.mjs" wide > "$cache/ui-short.txt" 2>&1 || fail=1
+sed 's/^wide:/short:/' "$cache/ui-short.txt" | grep -v '^PASS' || true
 exit $fail

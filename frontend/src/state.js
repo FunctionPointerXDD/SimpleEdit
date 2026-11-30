@@ -1,14 +1,13 @@
 // state는 단계 사이에 공유하는 편집 상태다. auto[kind] = {result, enabled, excluded}
 // 타입은 Wails가 Go에서 만든 wailsjs/go/models.ts를 가리키고 QA의 tsc가 검사한다.
 // rects·AutoBox 좌표는 레터박스를 뺀 영상 영역 기준 0~1 비율, 시각은 초다.
-// segments는 2단계에서 넣은 구간(원본 초) 목록이고 순서가 곧 저장 순서다. 겹치거나 맞닿은 구간은
+// segments는 2단계에서 넣은 구간(원본 초) 목록이고 늘 시간 순서다(그 순서로 저장). 겹치거나 맞닿은 구간은
 // 넣을 때 하나로 합쳐, 원본 시각 하나는 많아야 한 구간에만 있다. start·end는 2단계에서 고르는 중인 구간이다.
 // 넣은 구간이 없으면 고르는 중인 구간 하나를 쓴다(clipSegments). 3·4단계는 구간을 순서대로 이어 붙인
 // 시간("이어 붙인 시각", 0~totalLength)으로 보여 주고, outAt이 원본 시각을 그 시각으로 바꾼다.
 // rects[i].from·to는 직접 가림을 켤 원본 시각이고, null이면 이어 붙인 영상의 처음·끝을 따른다.
-// 켜는 시간은 이어 붙인 시각으로 from~to 사이라서(순서를 바꾼 구간에서도 보이는 대로), rectPieces가
-// 구간마다 원본 조각으로 나눠 준다. 구간을 바꿔 from·to가 구간 밖이 되거나 순서가 뒤집히면
-// 원본 시각 from~to와 겹치는 부분을 가린다(가림이 말없이 사라지지 않게).
+// 켜는 시간은 이어 붙인 시각 from~to이고 rectPieces가 구간마다 원본 조각으로 나눈다.
+// 구간을 바꿔 from·to가 구간 밖이 되면 원본 시각 from~to와 겹치는 부분을 가린다(말없이 안 사라지게).
 // 따라간 가림은 따라간 원본 구간과 겹치는 부분만 켠다. 겹치거나 남는 시간이 없으면 조각이 없다.
 // 그래서 구간을 다시 잘라도 "항상 가리기" 가림은 모든 구간을 가린다.
 // rects[i].at은 그린 원본 시각, track은 "움직임 따라가기" 결과(Go가 준 추적 번호·프레임별 상자)다.
@@ -259,36 +258,18 @@ export function segmentOuts() {
     });
 }
 
-// 겹치거나 맞닿은 구간과 합쳐 넣고(replace면 그 자리) 넣은 번호·합친 수를 준다
+// 겹치거나 맞닿은 구간과 합쳐 넣고(replace면 그 구간을 빼고) 시간 순서로 둔다. 넣은 번호·합친 수를 준다
 /**
  * @param {Segment} seg
  * @param {number} [replace]
  * @returns {{index: number, merged: number}}
  */
 export function putSegment(seg, replace = -1) {
-    const list = state.segments.map((s, i) => ({...s, i}));
-    if (replace >= 0) list.splice(replace, 1);
-    const hits = list.filter((s) => s.end >= seg.start && s.start <= seg.end);
+    const rest = state.segments.filter((_, i) => i !== replace);
+    const hits = rest.filter((s) => s.end >= seg.start && s.start <= seg.end);
     const joined = hits.reduce((a, s) => ({start: Math.min(a.start, s.start), end: Math.max(a.end, s.end)}), seg);
-    const firstHit = hits.length ? hits[0].i : Infinity;
-    const at = Math.min(replace >= 0 ? replace : Infinity, firstHit);
-    const rest = list.filter((s) => !hits.includes(s));
-    const pos = Number.isFinite(at) ? rest.filter((s) => s.i < at).length : rest.length;
-    rest.splice(pos, 0, {...joined, i: -1});
-    state.segments = rest.map(({start, end}) => ({start, end}));
-    return {index: pos, merged: hits.length};
-}
-
-// i번 구간을 d(−1 위로, +1 아래로)만큼 옮긴다. 옮겼으면 true
-/**
- * @param {number} i
- * @param {number} d
- */
-export function moveSegment(i, d) {
-    const j = i + d;
-    if (j < 0 || j >= state.segments.length) return false;
-    [state.segments[i], state.segments[j]] = [state.segments[j], state.segments[i]];
-    return true;
+    state.segments = [...rest.filter((s) => !hits.includes(s)), joined].sort((a, b) => a.start - b.start);
+    return {index: state.segments.indexOf(joined), merged: hits.length};
 }
 
 const TRACK_EXPAND = 0.2;

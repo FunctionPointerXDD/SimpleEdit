@@ -84,13 +84,13 @@ export const loadStep = {
             loaded.hidden = !v;
             ctx.setNextEnabled(!!v);
             if (!v) return;
-            loaded.replaceChildren(
+            loaded.replaceChildren(...[
                 h('div.loaded-title', {}, '✔ 영상을 불러왔습니다'),
                 h('div', {}, `${v.name} · 길이 ${formatLength(v.duration)} · ${v.width}×${v.height}`),
                 v.reused && h('div', {}, '전에 받아 둔 파일이라 다시 받지 않았습니다.'),
                 v.lowered && h('div', {}, '유튜브 서버 문제로 고화질(1080p)을 받지 못해 720p로 받았습니다.'),
                 h('div.loaded-hint', {}, '아래 오른쪽의 "다음" 버튼을 눌러 주세요.'),
-            );
+            ].filter(Boolean));
             ctx.highlightNext(true);
         }
 
