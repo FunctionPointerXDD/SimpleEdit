@@ -126,7 +126,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const meta = VIDEO === 'wide' ? {w: 1280, h: 720} : {w: 540, h: 960};
 
 const browser = await chromium.launch({executablePath: process.env.CHROME});
-const page = await browser.newPage({viewport: {width: 1280, height: 770}});
+const page = await browser.newPage({viewport: {width: 1280, height: Number(process.env.VIEW_H) || 770}});
 const logs = [];
 page.on('console', (m) => logs.push(`[${m.type()}] ${m.text()}`));
 page.on('pageerror', (e) => logs.push(`[pageerror] ${e.message}`));
@@ -237,6 +237,15 @@ await page.waitForTimeout(200);
 check('2단계 1초 앞뒤 버튼', Math.abs(plusOne - 6) < 0.05 && Math.abs((await nowAt()) - 5) < 0.05, String(plusOne));
 const fit2 = await controlsFit();
 check('2단계 조작 버튼 한 줄, 다음 버튼 보임', fit2 === true, String(fit2));
+const noOverlap = () => page.evaluate(() => {
+    const r = (q) => document.querySelector(q).getBoundingClientRect();
+    const stage = r('.player-stage');
+    const ok = r('.seek-row').top >= stage.bottom - 1 && r('.player-controls').top >= r('.seek-row').bottom - 1 &&
+        (!document.querySelector('.mark-row') || r('.mark-row').top >= r('.player-controls').bottom - 1) && stage.height >= 80;
+    return ok || `영상 ${Math.round(stage.height)}px, 조작 ${Math.round(r('.player-controls').bottom)}`;
+});
+const over2 = await noOverlap();
+check('2단계 영상·막대·버튼·시작끝 줄이 겹치지 않음', over2 === true, String(over2));
 
 // 3단계: 직접 가릴 곳
 await click('다음 ▶');
@@ -252,6 +261,8 @@ await page.waitForTimeout(200);
 check('3단계 1초 앞뒤 버튼, 구간 밖으로 안 나감', Math.abs(maskPlus - 4) < 0.05 && Math.abs((await nowAt()) - 3) < 0.05, String(maskPlus));
 const fit3 = await controlsFit();
 check('3단계 조작 버튼 한 줄, 다음 버튼 보임', fit3 === true, String(fit3));
+const over3 = await noOverlap();
+check('3단계 영상·막대·버튼이 겹치지 않음', over3 === true, String(over3));
 await page.waitForTimeout(300);
 const box = await page.$eval('video', (v) => {
     const r = v.getBoundingClientRect();
@@ -571,7 +582,7 @@ await click('다음 ▶');
 await page.waitForSelector('.name-input');
 await page.waitForTimeout(200);
 
-// 여러 구간 이어 붙이기: 넣기·합치기·순서 바꾸기·고치기, 3단계 이어 붙인 시각, 분석·저장 요청 순서
+// 여러 구간 이어 붙이기: 넣기·합치기·시간 순서·고치기, 3단계 이어 붙인 시각, 분석·저장 요청 순서
 await click('◀ 이전');
 await click('◀ 이전');
 await videoReady();
@@ -596,24 +607,26 @@ check('겹치는 구간은 합침', (await segTimes()) === '00:02.0 ~ 00:07.0 | 
 check('합쳤다는 안내', (await page.textContent('.guide-line')).includes('하나로 합쳤습니다'));
 check('재생 막대 구간 띠 2개', (await page.$$('.seg-band')).length === 2);
 const seg = (i) => page.locator('.seg-item').nth(i);
-await seg(1).getByRole('button', {name: '위로'}).click();
-check('위로 → 순서 바뀜', (await segTimes()) === '00:12.0 ~ 00:15.0 | 00:02.0 ~ 00:07.0', await segTimes());
-check('맨 위 구간 위로 잠김', await seg(0).getByRole('button', {name: '위로'}).isDisabled() &&
-    await seg(1).getByRole('button', {name: '아래로'}).isDisabled());
-await seg(1).getByRole('button', {name: '고치기'}).click();
+check('순서 바꾸기 버튼 없음', (await page.getByRole('button', {name: /위로|아래로/}).count()) === 0);
+check('구간 글자와 버튼이 겹치지 않음', await page.evaluate(() => [...document.querySelectorAll('.seg-item')].every((li) => {
+    const text = li.querySelector('.seg-time').getBoundingClientRect();
+    const btns = li.querySelector('.seg-actions').getBoundingClientRect();
+    return text.bottom <= btns.top && text.right <= li.getBoundingClientRect().right;
+})));
+await seg(0).getByRole('button', {name: '고치기'}).click();
 check('고치기 → 고친 구간 넣기', (await page.$$('.seg-item.editing')).length === 1 &&
     (await page.getByRole('button', {name: '고친 구간 넣기', exact: true}).count()) === 1);
 await seekTo(8);
 await page.waitForTimeout(150);
 await click('여기서 끝');
 await click('고친 구간 넣기');
-check('고친 구간은 같은 자리', (await segTimes()) === '00:12.0 ~ 00:15.0 | 00:02.0 ~ 00:08.0', await segTimes());
+check('고친 구간 반영', (await segTimes()) === '00:02.0 ~ 00:08.0 | 00:12.0 ~ 00:15.0', await segTimes());
 await shot('2-segments');
 await click('▶ 이어서 보기');
 await page.waitForTimeout(400);
 check('이어서 보기는 1번 구간부터 재생', await page.evaluate(() => {
     const v = document.querySelector('video');
-    return !v.paused && v.currentTime >= 12 && v.currentTime < 15;
+    return !v.paused && v.currentTime >= 2 && v.currentTime < 8;
 }));
 await click('멈춤');
 
@@ -622,21 +635,21 @@ await videoReady();
 await page.waitForTimeout(300);
 check('3단계 길이는 이어 붙인 길이', (await page.textContent('.clock')).endsWith('00:09.0'), await page.textContent('.clock'));
 check('구간 경계 세로선', (await page.$$('.seg-cut')).length === 1);
-check('3단계 처음은 1번 구간 시작', Math.abs((await nowAt()) - 12) < 0.05, String(await nowAt()));
-await seekTo(4);
+check('3단계 처음은 1번 구간 시작', Math.abs((await nowAt()) - 2) < 0.05, String(await nowAt()));
+await seekTo(7);
 await page.waitForTimeout(150);
-check('이어 붙인 4초 → 원본 3초', Math.abs((await nowAt()) - 3) < 0.05, String(await nowAt()));
+check('이어 붙인 7초 → 원본 13초', Math.abs((await nowAt()) - 13) < 0.05, String(await nowAt()));
 await page.waitForSelector('.auto-panel .progress', {state: 'hidden'});
 const segReq = await page.evaluate(() => window.__mock.analyzeReq);
-check('분석 요청은 구간 순서대로', JSON.stringify(segReq.segments) === '[{"start":12,"end":15},{"start":2,"end":8}]', JSON.stringify(segReq));
-check('2번 가림(5~8초)은 이어 붙인 시각', (await item(0).textContent()).includes('00:06.0 ~ 00:09.0'), await item(0).textContent());
-await seekTo(2.7);
+check('분석 요청은 구간 순서대로', JSON.stringify(segReq.segments) === '[{"start":2,"end":8},{"start":12,"end":15}]', JSON.stringify(segReq));
+check('2번 가림(5~8초)은 이어 붙인 시각', (await item(0).textContent()).includes('00:03.0 ~ 00:06.0'), await item(0).textContent());
+await seekTo(5.7);
 await page.waitForTimeout(150);
 await click('재생');
-await page.waitForFunction(() => document.querySelector('video').currentTime < 12, null, {timeout: 3000}).catch(() => {});
+await page.waitForFunction(() => document.querySelector('video').currentTime >= 12, null, {timeout: 3000}).catch(() => {});
 check('구간 끝에서 다음 구간으로 넘어감', await page.evaluate(() => {
     const t = document.querySelector('video').currentTime;
-    return t >= 2 && t < 3;
+    return t >= 12 && t < 13;
 }), String(await nowAt()));
 await click('멈춤');
 await shot('3-segments');
@@ -649,7 +662,7 @@ await click('다시 저장하기');
 await page.locator('.modal').getByRole('button', {name: '확인', exact: true}).click();
 await page.waitForSelector('.done-card:not([hidden])');
 const segExport = await page.evaluate(() => window.__mock.exportReq);
-check('저장 요청 구간 순서', JSON.stringify(segExport.segments) === '[{"start":12,"end":15},{"start":2,"end":8}]', JSON.stringify(segExport.segments));
+check('저장 요청 구간 순서', JSON.stringify(segExport.segments) === '[{"start":2,"end":8},{"start":12,"end":15}]', JSON.stringify(segExport.segments));
 check('항상 가림은 구간마다, 시간 가림은 그 조각만', segExport.rects.length === 3 &&
     segExport.rects.some((r) => r.start === 5 && r.end === 8) &&
     segExport.rects.some((r) => r.start === 12 && r.end === 15) && segExport.rects.some((r) => r.start === 2 && r.end === 8),
