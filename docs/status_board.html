@@ -274,22 +274,22 @@
     <header class="masthead">
       <div class="badges">
         <span class="badge">구현·검증 상태판</span>
-        <span class="badge">2026-09-30 KST 기준</span>
-        <span class="badge">main e064c4a · feature/auto-mask 0fafffc</span>
-        <span class="badge warn">MVP 검증·2차 범위 P3 진행 중</span>
+        <span class="badge">2026-12-14 KST 기준</span>
+        <span class="badge">v0.2.1 · main a5dea48 (06cfe31)</span>
+        <span class="badge warn">배포 중 · 검증 세트·사용성 테스트 남음</span>
       </div>
       <h1>운전 영상 편집기 MVP 상태판</h1>
       <p class="deck">
-        MVP 기능 5개(F1–F5)는 <code>main</code>에 있습니다. 2차 범위(PRD 9장, 얼굴·번호판 자동 가리기)는 <code>feature/auto-mask</code> 브랜치에서 P0–P3까지 진행했습니다.
+        MVP 기능 5개(F1–F5)와 2차 범위(PRD 9장: 얼굴·번호판 자동 가리기, 움직임 따라가기), 여러 구간 이어 붙이기(F2a, 최대 10개)가 모두 <code>main</code>에 있고 GitHub Releases로 배포합니다(v0.1.0 11-10, v0.2.0 11-27, v0.2.1 11-30). 개발은 <code>feature/auto-mask</code>에서 하고 PR로 합칩니다.
         얼굴은 <strong>타원 블러</strong>(가장자리를 주변과 섞음)로 가리고, 짧게 스친 오탐을 거르며, 구간을 다시 잘라도 분석 결과와 뺀 트랙을 재사용합니다.
         저장 단계는 "다시 저장하기"·같은 파일 덮어쓰기·확인 창을 갖췄고, Go 코드에서 API 명세(<code>docs/api.json</code>)를 만들어 프론트 타입 검사까지 QA로 묶었습니다.
-        남은 큰 일은 번호판 모델 학습(P4), 사람이 라벨링한 검증 세트(PRD 9.6), 강사님 사용성 테스트입니다.
+        앱 코드는 MIT 라이선스이고 zip에 제3자 고지(<code>THIRD_PARTY_NOTICES.txt</code>)를 넣습니다. 남은 큰 일은 사람이 라벨링한 검증 세트(PRD 9.6), 강사님 블랙박스 영상으로 번호판 재학습, 강사님 사용성 테스트입니다.
       </p>
     </header>
 
     <aside class="toc">
       <h2>SimpleEdit 상태판</h2>
-      <p>Go + Wails v2 · Windows 10/11 · feature/auto-mask 0fafffc</p>
+      <p>Go + Wails v2 · Windows 10/11 · v0.2.1</p>
       <nav aria-label="문서 목차">
         <ol>
           <li><a href="#summary">현재 상태 요약</a></li>
@@ -314,16 +314,16 @@
         <h2>1. 현재 상태 요약</h2>
         <div class="stats">
           <div class="stat"><b>5 / 5</b><span>MVP 기능 구현 (F1–F5)</span></div>
-          <div class="stat"><b>P3</b><span>2차 범위 진행 (P0–P2 완료, P3 확인 중)</span></div>
-          <div class="stat"><b>91 × 2</b><span>모의 UI 테스트 항목 (가로·세로 모두 통과)</span></div>
+          <div class="stat"><b>v0.2.1</b><span>배포 버전 (2차 범위 P0–P5 구현, P3·P5 확인 남음)</span></div>
+          <div class="stat"><b>154 × 3</b><span>모의 UI 테스트 항목 (가로·세로·노트북 높이 모두 통과)</span></div>
           <div class="stat"><b>0 / 3</b><span>PRD 3단계 사용성 테스트</span></div>
         </div>
         <div class="grid">
           <div class="callout good"><strong>확정</strong>
             <ul>
-              <li>Go 테스트 함수 65개 통과, 실패 0 (<code>go test . ./internal/...</code>, 패키지 9개)</li>
+              <li>Go 테스트 함수 96개 통과, 실패 0 (<code>go test . ./internal/...</code>, 패키지 10개)</li>
               <li>cgo Windows 대상 vet·staticcheck 경고 0, 주석 규칙 위반 0, API 명세 최신, 프론트 타입 검사(tsc) 통과 (<code>scripts/qa/run.sh</code>)</li>
-              <li>모의 백엔드 UI 테스트 91개 항목 × 가로·세로 영상 모두 통과</li>
+              <li>모의 백엔드 UI 테스트 154개 항목 × 가로·세로 영상·노트북 높이(645px) 모두 통과 (11-30)</li>
               <li>YuNet Go 추론이 OpenCV 결과와 일치 (Linux·Windows, 좌표 차 0.00005px 이하)</li>
               <li>배포 폴더의 onnxruntime.dll·VC++ 런타임 DLL이 <code>bin\</code>에서 로드됨 (Windows 모듈 목록)</li>
               <li>사용자가 실제 앱에서 얼굴 가리기 동작 확인("꽤 잘 동작"), 신고한 건물 오탐 해결 확인(결과 프레임 9장)</li>
@@ -331,7 +331,7 @@
               <li>OneDrive 바탕화면에 저장 파일이 안 보이던 문제, 탐색기 알림 추가 후 사용자 확인("해결되었어")</li>
               <li>Windows 실제 앱에서 10분 1080p 유튜브 영상을 약 30초에 받아 재생·탐색 확인</li>
               <li>Windows에서 저장·취소, 취소 후 프로세스 잔존 0 확인 (devcli)</li>
-              <li>배포 zip(182MB)을 Windows 기본 압축 해제로 풀어 실행, bin\ 도구 인식·업데이트·정상 종료 확인</li>
+              <li>배포 zip(09-29 당시 182MB)을 Windows 기본 압축 해제로 풀어 실행, bin\ 도구 인식·업데이트·정상 종료 확인</li>
               <li>GitHub에서 새로 clone한 저장소로 Windows 빌드·단위 테스트 통과 (e064c4a)</li>
             </ul>
           </div>
@@ -347,16 +347,17 @@
             </ul>
           </div>
           <div class="card"><strong>비범위 (PRD 7장)</strong>
-            <p>여러 구간 이어 붙이기, 구간 일부만 소리 끄기, MP4 외 형식, 설치 파일·코드 서명, 하드웨어 인코딩(09-30 확인: 번들 ffmpeg에 QSV·AMF 있음, 이 PC AMD는 CPU 대비 약 20% 빠르나 파일 1.8배라 보류. PRD 7.1), macOS·다국어. (자동 인식은 9장 2차 범위로 이동)</p>
+            <p>구간 일부만 소리 끄기, MP4 외 형식, 설치 파일·코드 서명, 하드웨어 인코딩(09-30 확인: 번들 ffmpeg에 QSV·AMF 있음, 이 PC AMD는 CPU 대비 약 20% 빠르나 파일 1.8배라 보류. PRD 7.1), macOS·다국어. (자동 인식은 9장 2차 범위로, 여러 구간 이어 붙이기는 11-27 F2a로 이동)</p>
           </div>
         </div>
       </section>
 
       <section id="features">
         <h2>2. PRD 기능 진행 (F1–F5 + 추가 요청)</h2>
+        <p>F1–F5 줄의 근거는 대부분 09-30까지 관측한 것입니다. 그 뒤 기능은 F2a 줄, F3의 움직임 따라가기, 9장 이력에 있습니다.</p>
         <div class="table-scroll">
           <table>
-            <caption>출처: 코드(main e064c4a, feature/auto-mask 0fafffc), devcli 실행 결과, Windows 실제 앱, 모의 UI 테스트. 관측 시점 2026-09-28 ~ 09-30 KST.</caption>
+            <caption>출처: 코드(v0.2.1), devcli 실행 결과, Windows 실제 앱, 모의 UI 테스트. 관측 시점 2026-09-28 ~ 11-30 KST.</caption>
             <thead><tr><th>ID</th><th>기능</th><th>상태</th><th>구현 요점</th><th>근거</th><th>남은 확인</th></tr></thead>
             <tbody>
               <tr>
@@ -372,8 +373,14 @@
                 <td>없음 (실제 영상 반복 확인 권장)</td>
               </tr>
               <tr>
+                <td>F2a</td><td>여러 구간 이어 붙이기</td><td><span class="st ok">구현·배포</span></td>
+                <td>"이 구간 넣기"로 최대 10개, 늘 시간 순서·겹치면 합침, 고치기·지우기·이어서 보기. 3단계 재생 막대는 이어 붙인 길이. 저장은 구간마다 정확히 round(길이×fps)장, 소리는 구간별로 잘라 concat (11-27, 11-30 순서 바꾸기 뺌)</td>
+                <td>Go 테스트(구간 저장 길이·소리 어긋남), 모의 UI(구간 정렬·합치기·겹침 검사), v0.2.0·v0.2.1 배포</td>
+                <td>강사님 실제 사용</td>
+              </tr>
+              <tr>
                 <td>F3</td><td>영역 가리기</td><td><span class="st part">구현·부분 확인</span></td>
-                <td>캔버스 드래그, 최대 10개, "지우기", 사각형마다 가릴 시간("여기서부터·여기까지", 처음엔 항상 가리기), 레터박스를 뺀 영상 영역 기준 0–1 비율 → Go에서 원본 좌표·짝수 변환, 사각형 블러(긴 변 20%, 줄여서 상자 평균 3회). 미리보기도 같은 세기</td>
+                <td>캔버스 드래그, 최대 10개, "지우기", 사각형마다 가릴 시간("여기서부터·여기까지", 처음엔 항상 가리기), 레터박스를 뺀 영상 영역 기준 0–1 비율 → Go에서 원본 좌표·짝수 변환, 사각형 블러(가린 상자 긴 변 8%·최소 4px, 줄여서 상자 평균 3회, 10-01까지 20%). 움직임 따라가기(10-06, VitTrack). 미리보기도 같은 세기</td>
                 <td>1080p 합성 영상 프레임 확인, 모의 UI 비율 테스트(가로·세로), <code>TestToPixels</code>, <code>TestBlurFilter</code>, <code>TestPipeBlurMatchesFilterPosition</code>(평균색·줄무늬 검사)</td>
                 <td>실제 720p·세로 영상 저장 결과 대조</td>
               </tr>
@@ -390,14 +397,14 @@
                 <td>인터넷 차단 상태 시작</td>
               </tr>
               <tr>
-                <td>추가</td><td>소리 없애기</td><td><span class="st info">구현 (브랜치)</span></td>
+                <td>추가</td><td>소리 없애기</td><td><span class="st info">구현</span></td>
                 <td>3단계 "소리 없애기" 버튼, 저장 시 소리 트랙 제거(<code>-an</code>, 필터·파이프 모두), 미리보기 음소거, 4단계 요약 "소리: 없앰"</td>
                 <td><code>TestMuteRemovesAudio</code>(두 저장 경로 결과에 소리 트랙 없음), 모의 UI</td>
                 <td>실제 앱 화면</td>
               </tr>
               <tr>
                 <td>추가</td><td>안정성 보완</td><td><span class="st info">구현</span></td>
-                <td>403·받는 도중 끊김 자동 재시도(총 3회, 3·8초 쉼), 생방송 분류, 종료 시 미완성 파일 정리 대기(최대 5초), 단계 간 <code>&lt;video&gt;</code> 재사용, 최대화 시작. 미리보기를 한 번에 최대 4MB 조각(206)으로 응답</td>
+                <td>403·받는 도중 끊김 자동 재시도(총 3회: 3초 뒤 1080p, 5초 뒤 720p), 생방송 분류, 종료 시 미완성 파일 정리 대기(최대 5초), 단계 간 <code>&lt;video&gt;</code> 재사용, 최대화 시작. 미리보기를 한 번에 최대 4MB 조각(206)으로 응답</td>
                 <td><code>TestCancelAndWait</code>, <code>TestServeVideoCapsChunk</code>, 모의 UI "영상 파일 재요청 0회", 32분 영상 사용자 확인</td>
                 <td>-</td>
               </tr>
@@ -407,7 +414,7 @@
       </section>
 
       <section id="auto">
-        <h2>3. 2차 범위: 자동 가리기 (feature/auto-mask)</h2>
+        <h2>3. 2차 범위: 자동 가리기</h2>
         <p>질문: "얼굴 박스는 어디서 만들어져 어디에 머물고, 저장할 때 어떻게 쓰이는가?"</p>
         <figure class="diagram">
           <svg viewBox="0 0 1100 430" role="img" aria-label="분석 단계에서 ffmpeg 축소 디코딩, YuNet 검출, 추적과 오탐 거르기를 거쳐 App 메모리에 영상 전체 프레임 번호 기준으로 트랙 번호가 붙은 박스를 쌓고, 확인 단계에서 프론트가 주황 동그라미를 보여 주고 뺄 트랙을 고르며, 저장 단계에서 원본 해상도 디코딩 프레임에 Go가 얼굴은 타원, 직접 가린 곳은 사각형으로 블러해 인코딩하는 흐름" xmlns="http://www.w3.org/2000/svg">
@@ -466,22 +473,22 @@
             위에서 아래로, 한 줄 안에서는 화살표를 따라 읽습니다. <strong>파란 실선</strong>은 데이터가 넘어가는 방향입니다. ① 분석은 줄인 프레임에서 얼굴을 찾고 추적해, 결과(트랙 번호가 붙은 박스)를 <strong>영상 전체 프레임 번호(시각 × fps 반올림) 기준</strong>으로 <strong>Go 앱 메모리(App.auto, 노란 상자)</strong>에 쌓습니다. DB나 파일에는 쓰지 않으며, 새 영상·새 편집·앱 종료 때 사라집니다. 구간을 다시 잘라도 버리지 않고, 늘어난 앞·뒤만 3단계에 들어올 때 이어서 분석합니다(새 트랙 번호는 기존 번호 뒤에 붙음).
             ② 확인에서는 같은 결과를 줄인 JSON으로 프론트에 보내 주황 동그라미(저장과 같은 세기의 흐린 타원)로 그리고, 사용자가 클릭한 트랙 번호를 저장 요청에 담습니다. 프론트는 App.auto를 바꾸지 않습니다.
             ③ 저장에서 <strong>회색 점선</strong>은 Go 블러가 App.auto를 <strong>읽기만</strong> 하는 관계입니다. 분석과 같은 fps로 원본 해상도를 디코딩하고, 저장 구간의 프레임 번호로 쌓인 박스를 찾으므로 저장할 때 검출을 다시 하지 않습니다(반올림으로 끝이 2프레임까지 모자라면 마지막 박스를 이어 씀). <strong>주황 실선</strong>은 유일한 파일 쓰기(저장 폴더 MP4)입니다. 원본 영상(초록)은 어느 단계에서도 수정되지 않습니다.
-            가림(자동·직접)이 하나도 없을 때만 ③ 대신 ffmpeg 단독 인코딩(자르기·소리)으로 저장합니다. 직접 가림도 10-01부터 이 Go 블러로 저장합니다.
+            가림(자동·직접)이 하나도 없고 구간이 하나일 때만 ③ 대신 ffmpeg 단독 인코딩(자르기·소리)으로 저장합니다. 구간이 여럿이면 구간마다 디코딩해 인코더 하나에 넣습니다(11-27). 직접 가림도 10-01부터 이 Go 블러로 저장합니다.
           </figcaption>
         </figure>
 
         <h3>진행 상태 (PRD 9.5)</h3>
         <div class="table-scroll">
           <table>
-            <caption>커밋은 feature/auto-mask 브랜치 기준</caption>
+            <caption>커밋은 feature/auto-mask 브랜치 기준(모두 main에 합쳐짐)</caption>
             <thead><tr><th>단계</th><th>내용</th><th>상태</th><th>근거</th></tr></thead>
             <tbody>
               <tr><td>P0</td><td>결정·약관·브랜치·mingw</td><td><span class="st ok">완료</span></td><td>e64e67d: ONNX Runtime·YuNet·YOLOX 결정, AI Hub 보류, Roboflow CC BY 4.0 후보</td></tr>
               <tr><td>P1</td><td>YuNet Go 추론</td><td><span class="st ok">완료</span></td><td>d73d95e: OpenCV 대조 얼굴 7개 일치 (Linux·Windows)</td></tr>
               <tr><td>P2</td><td>프레임 파이프라인</td><td><span class="st ok">완료</span></td><td>7a661c3: 필터 방식과 같은 위치, 길이 ±0.2초, 1080p 60초 Windows 16.9초</td></tr>
               <tr><td>P3</td><td>얼굴 분석·추적·확인 UI·저장</td><td><span class="st part">확인 중</span></td><td>a3fa314, ea1c3ac, 78854e9, 5b30d41, 0fafffc: 사용자 실사용 확인, 오탐 신고 2건 수정(건물, 짧은 오탐 6곳 중 5곳), 블러·타원·구간 재사용. 남은 것: 9.6 검증 세트</td></tr>
-              <tr><td>P4–P5</td><td>번호판 학습·통합</td><td><span class="st part">진행 중</span></td><td>10-05: YOLOX-Tiny 30회 학습(Colab T4), Go 연결·3단계 "번호판 가리기"·사각형 블러 완료. 960px·초당 10번, INT8로 60초 영상 분석 약 32초. 밤·먼 차가 약해 강사님 블랙박스 프레임으로 재학습 예정</td></tr>
-              <tr><td>P6</td><td>깨끗한 PC 배포</td><td><span class="st no">미시작</span></td><td>번호판 모델 5.5MB(INT8) 추가, 출처.txt 동봉</td></tr>
+              <tr><td>P4–P5</td><td>번호판 학습·통합</td><td><span class="st part">P4 완료·P5 보강 남음</span></td><td>10-05: YOLOX-Tiny 30회 학습(Colab T4), Go 연결·3단계 "번호판 가리기"·사각형 블러 완료. 960px·초당 10번, INT8로 60초 영상 분석 약 32초. 밤·먼 차가 약해 강사님 블랙박스 프레임으로 재학습 예정</td></tr>
+              <tr><td>P6</td><td>깨끗한 PC 배포</td><td><span class="st part">배포 중·깨끗한 PC 미확인</span></td><td>GitHub Releases v0.1.0(11-10)·v0.2.0(11-27)·v0.2.1(11-30), zip 약 193MB. 번호판 모델 5.5MB(INT8), 출처.txt·LICENSE.txt·THIRD_PARTY_NOTICES.txt 동봉. 깨끗한 Windows에서 실행한 기록 없음</td></tr>
             </tbody>
           </table>
         </div>
@@ -568,7 +575,7 @@
             <rect class="n" x="310" y="330" width="210" height="70" rx="10"/><text class="t" x="324" y="358">serveVideo</text><text class="s" x="324" y="380">/video/current, 4MB 조각</text>
 
             <rect class="n" x="590" y="60" width="210" height="60" rx="10"/><text class="t" x="604" y="86">download</text><text class="s" x="604" y="106">주소 검사, 진행률, 403 재시도</text>
-            <rect class="n" x="590" y="150" width="210" height="60" rx="10"/><text class="t" x="604" y="176">media</text><text class="s" x="604" y="196">probe, 블러 필터, 저장</text>
+            <rect class="n" x="590" y="150" width="210" height="60" rx="10"/><text class="t" x="604" y="176">media</text><text class="s" x="604" y="196">probe, 프레임 파이프, 저장</text>
             <rect class="n" x="590" y="240" width="210" height="60" rx="10"/><text class="t" x="604" y="266">appdir</text><text class="s" x="604" y="286">경로, 파일 이름, 설정</text>
             <rect class="n" x="590" y="340" width="210" height="80" rx="10"/><text class="t" x="604" y="366">tools</text><text class="s" x="604" y="386">콘솔 창 숨김 + Job Object</text><text class="s" x="604" y="406">download·media가 이걸로 실행</text>
 
@@ -600,7 +607,7 @@
             <strong>주황 실선</strong>은 파일 쓰기입니다. yt-dlp는 작업 폴더에, ffmpeg 저장 결과는 저장 폴더에 쓰고(덮어쓰기는 옆 임시 파일에 쓴 뒤 교체, 끝나면 탐색기에 알림), <code>appdir</code>는 로그와 settings.json을 씁니다.
             <strong>회색 점선</strong>은 읽기 전용입니다. <code>&lt;video&gt;</code>가 <code>/video/current</code>를 Range 요청으로 읽고, <code>serveVideo</code>가 작업 폴더(또는 로컬 원본)의 미리보기 파일을 한 번에 최대 4MB씩 읽어 내보냅니다(Wails가 Windows에서 응답 전체를 UI 스레드에서 복사하기 때문).
             영속 상태를 가진 곳은 초록 상자(작업 폴더, 저장 폴더, settings.json)뿐입니다. 원본 영상과 미리보기는 저장할 때 절대 수정되지 않고, 저장은 항상 원본에서 다시 인코딩합니다.
-            이 그림은 MVP(필터 방식 저장) 경로입니다. 자동 가리기의 분석·파이프 저장 경로는 3장 그림에 있습니다.
+            이 그림은 MVP 구조입니다(10-01에 필터 블러를 없애고 detect·automask·frame 패키지, Track·RecentVideos 바인딩이 더해짐, 지금 구조는 README). 가림이 있거나 구간이 여럿인 저장 경로는 3장 그림에 있습니다.
           </figcaption>
         </figure>
       </section>
@@ -664,7 +671,7 @@
             <tbody>
               <tr><td>G1</td><td>불러온 영상이 있는가?</td><td><code>state.video</code>가 있음 (다운로드·로컬 열기 성공)</td><td>"다음" 비활성, 오류 원인 + 할 일 한 문장 안내, 1단계 유지</td></tr>
               <tr><td>G2</td><td>구간이 올바른가?</td><td>끝 &gt; 시작, 길이 ≥ 1초 (<code>checkRange</code>)</td><td>"다음" 비활성, 안내 줄이 빨간 오류 문장으로 바뀜, 구간 막대 빨간색</td></tr>
-              <tr><td>G3</td><td>가릴 곳이 필요한가?</td><td>조건 없음 (0–5개 모두 허용)</td><td>6번째 사각형은 그려지지 않고 "5개까지" 안내</td></tr>
+              <tr><td>G3</td><td>가릴 곳이 필요한가?</td><td>조건 없음 (0–10개 모두 허용)</td><td>11번째 사각형은 그려지지 않고 "10개까지입니다" 안내</td></tr>
               <tr><td>저장</td><td>저장할 수 있는가? (Go <code>Export</code>)</td><td>폴더·기본 이름을 받아 옴(그 전엔 버튼 잠금), 파일 이름 유효, 여유 공간 ≥ 추정 크기, 다른 작업 없음</td><td>4단계 유지, 이름·공간·작업 중 안내. 실패·취소 시 미완성 파일 삭제(덮어쓰기면 기존 파일 유지)</td></tr>
               <tr><td>새 영상</td><td>편집을 버려도 되는가?</td><td>확인 창에서 "새 영상 편집하기" 또는 "저장 안 하고 넘어가기" (저장 안 함 / 저장 후 바뀜 / 저장함 세 경우로 문구가 다름)</td><td>"계속 편집하기"·Esc·창 바깥: 4단계 그대로. 처음 초점은 "계속 편집하기"</td></tr>
             </tbody>
@@ -736,7 +743,7 @@
         <h2>7. 코드 맵</h2>
         <div class="table-scroll">
           <table>
-            <caption>경로는 저장소 루트 기준, 줄 번호는 feature/auto-mask 0fafffc 기준.</caption>
+            <caption>09-30(0fafffc) 당시 코드 맵(이력). 이후 track_app.go·yolox.go·vittrack.go·follow.go·scene.go 등이 더해졌고 줄 번호·이름은 바뀌었습니다. 지금 구조는 README.</caption>
             <thead><tr><th>영역</th><th>파일 · 줄</th><th>책임</th></tr></thead>
             <tbody>
               <tr><td>진입점</td><td><a href="../main.go">main.go</a> :18</td><td>Wails 옵션(최대화 시작, 글자 칸 오른쪽 클릭 허용), AssetServer Handler 등록</td></tr>
@@ -783,7 +790,7 @@
               <tr><td>VC++ 런타임</td><td>-</td><td>DLL 4개를 bin\에 동봉, SetDllDirectory</td><td>onnxruntime.dll 의존성 발견 후 사용자 결정(방법 A)</td></tr>
               <tr><td>소리</td><td>-</td><td>구간 전체 소리 없애기(-an)</td><td>사용자 요청 (2026-09-29)</td></tr>
               <tr><td>좌표 보관</td><td>-</td><td>메모리만(App.auto), DB·파일 없음. 영상 전체 프레임 번호 기준으로 쌓아 구간을 다시 잘라도 재사용, 늘어난 부분만 자동 분석</td><td>편집 한 번 동안만 쓰임. 사용자가 DB를 제안했으나 원인은 저장소가 아니라 구간이 바뀔 때 버리는 구조였음. 앱 재시작 뒤 이어 하기가 필요해지면 작업 폴더 JSON</td></tr>
-              <tr><td>얼굴 오탐 기준</td><td>(9장) 점수 0.5</td><td>점수 0.6, 폭 8% 이상 트랙은 0.7, 검출 10회 미만 트랙은 0.8</td><td>사용자 판단(오탐이 많음, 70대 강사가 일일이 빼는 일 최소화). 군중의 작은 얼굴 놓침 증가를 알고 선택</td></tr>
+              <tr><td>얼굴 오탐 기준</td><td>(9장) 점수 0.5</td><td>점수 0.6, 폭 8% 이상 트랙은 0.7, 검출 10회 미만 트랙은 0.78</td><td>사용자 판단(오탐이 많음, 70대 강사가 일일이 빼는 일 최소화). 군중의 작은 얼굴 놓침 증가를 알고 선택</td></tr>
               <tr><td>검출 모델·속도</td><td>YuNet 2023mar</td><td>2023mar 대신 2026may(같은 가중치, 가변 입력), 추론 스레드 = 논리 코어 ÷ 2, 검출은 초당 30번 유지</td><td>25분 구간 5분 신고. 초당 15번은 군중 놓침 7배라 사용자가 기각</td></tr>
               <tr><td>API 명세</td><td>-</td><td>Go 코드에서 <code>cmd/apispec</code>이 <code>docs/api.json</code>·<code>frontend/src/apiSpec.js</code> 생성, QA가 최신 여부·프론트 타입(tsc --checkJs) 검사</td><td>사용자 제안(JSON 명세). 손으로 쓰면 코드와 어긋나서 생성으로. 프론트는 JS 유지, TypeScript 전환은 보류(사용자 동의)</td></tr>
               <tr><td>안정성</td><td>-</td><td>403·도중 끊김 재시도(3회), 생방송 분류, 종료 시 정리 대기, 디스크 여유 확인</td><td>테스트·점검 중 발견</td></tr>
@@ -793,7 +800,7 @@
       </section>
 
       <section id="timeline">
-        <h2>9. 발견·수정 이력 (2026-09-28 ~ 09-30 KST)</h2>
+        <h2>9. 발견·수정 이력 (2026-09-28 ~ 11-30 KST)</h2>
         <div class="table-scroll">
           <table>
             <caption>출처: 실행 로그, Windows 앱 로그(%LOCALAPPDATA%\운전영상편집기\logs\app.log), 코드 점검, devcli 측정. 시각은 KST.</caption>
@@ -843,7 +850,9 @@
               <tr><td>10-06</td><td>사용자 신고: 움직임 따라가기가 너무 오래 걸림</td><td>15초 1080p60 기준 bgr24 디코딩 7.6초(yuv420p 3.1초), 뒤쪽 0.53초 조각 하나에 0.95초(키프레임부터 다시 풂), 추적 계산은 한 장 약 6ms</td><td>yuv420p로 받아 자를 영역만 색 변환, 초당 약 30장만 추적·사이 선형, 뒤쪽 조각 64장. 20초 구간 12.8초 → 4.6초, 저장본 번호판 계속 가려짐 확인</td></tr>
               <tr><td>10-06</td><td>사용자 신고: 놓치는 구간에서 멈추지 않고 블러가 화면 전체로 커져 끝까지 감</td><td>밤 영상에서 재현: 4초까지 정상, 놓치는 순간 상자 면적 147배, 이후 700배로 점수 0.3~0.5 유지(탐색 범위가 상자 4배라 계속 "비슷한 곳"을 찾음)</td><td>크기·위치 검사(앞 대비 0.6~1.6배, 처음 대비 1/16~9배, 중심 화면 안)로 놓침 처리. 밤 장면이 64.9초에서 멈춤, 낮 장면은 그대로. 점검: 저장 시 추적 경로 목록을 잠금 안에서 복사, 따라가는 동안 목록 버튼 잠금</td></tr>
               <tr><td>10-19</td><td>사용자 신고: day.mp4 2분 7초에 건물·도로 안내 표지판이 가려짐</td><td>움직임 따라가기가 아니라 번호판 자동 가리기의 오검출. 모델이 표지판에 0.80~0.85, 건물 창에 0.75를 줌(높이 137~637px). 시험 영상 4개(2장/초) 검출을 눈으로 확인: 진짜 번호판은 높이 77px(7%) 이하, 80px 이상은 모두 표지판·건물·불빛. 함께 확인: 10-06 앱 시험은 크기 검사 전 빌드였고 지금 코드는 장면 전환에서 바르게 멈춤(3.19~20.35초, 5초)</td><td>높이가 화면의 10% 넘는 번호판 검출을 버림. 같은 구간 다시 분석: 트랙 41 → 30, 번호판 크기 상자 18,201개 모두 그대로 가려짐. 번호판만 한 건물·다리 오검출 3곳은 남음(재학습 때 배경 사진 추가)</td></tr>
+              <tr><td>11-10</td><td>사용자 요청: 배포 zip, 라이선스(MIT), 문제 신고 방법</td><td>FFmpeg GPL v3·VC++ 재배포 조건, Go 모듈 라이선스 확인</td><td>LICENSE(MIT), <code>scripts/notices.sh</code>로 THIRD_PARTY_NOTICES.txt 생성, 문제 신고는 GitHub Issues, v0.1.0 배포</td></tr>
               <tr><td>11-27</td><td>사용자 요청: 영상 하나에서 여러 구간을 잘라 이어 붙이기(순서 바꾸기 포함, 3단계는 이어 붙인 길이로)</td><td>지금 동작(시작·끝)에 "이 구간 넣기"만 더하는 방식(A) 선택. 가림·분석은 원본 시각 그대로 두고 화면만 이어 붙인 시각으로 바꾸면 기존 기능 대부분을 그대로 쓸 수 있음. 저장은 구간마다 프레임 수를 정확히 맞춰야 소리가 밀리지 않음</td><td>2단계 구간 목록(넣기·합치기·위로/아래로·고치기·지우기·이어서 보기), 3단계 이어 붙인 재생 막대(경계선, 구간 끝에서 다음 구간으로), 분석 결과를 떨어진 조각으로 쌓기, 저장 시 구간별 디코딩 → 인코더 하나 + 소리 concat. Go 테스트(순서·프레임 수·소리), 모의 UI 151/151(넓은·세로 영상)</td></tr>
+              <tr><td>11-30</td><td>사용자 신고: 구간 목록 UI가 복잡해 버튼과 글자가 겹침 · 노트북에서 "여기서 시작" 줄이 시간 조정 버튼을 가림</td><td>노트북 창 안 높이 약 645px, 영상 칸 최소 높이 160px 때문에 넘침</td><td>위로·아래로 빼고 늘 시간 순 정렬·겹치면 합침(<code>state.putSegment</code>), 구간 항목을 시간/길이/버튼 줄로 나눔, 높이 720px 이하 촘촘한 배치, 모의 UI에 노트북 높이(645) 검사 추가, v0.2.1 배포</td></tr>
             </tbody>
           </table>
         </div>
@@ -856,18 +865,18 @@
             <ul>
               <li>강사님 영상으로 사람이 라벨링한 검증 세트를 만들어 얼굴 놓침 측정 (PRD 9.6)</li>
               <li>소리 없애기·트랙 빼기, 같은 파일 덮어쓰기(파일을 열어 둔 채 덮어쓰기 안내 포함)를 실제 앱에서 확인</li>
-              <li>강사님 PC에서 분석 시간과 창 높이(저장 버튼 줄이 다 보이는지) 확인</li>
+              <li>강사님 PC에서 분석 시간 확인 (창 높이는 11-30 노트북 높이 배치 추가, 사용자 노트북에서 확인)</li>
               <li>PRD 2단계 미검증 항목(인터넷 차단, 카카오톡·기본 플레이어, Shorts·비공개·삭제, 720p·세로 저장 대조)</li>
             </ul>
           </div>
           <div class="callout warn"><strong>알려진 리스크</strong>
             <ul>
-              <li>배포 크기: zip 189MB (onnxruntime.dll 16MB, VC++ DLL 0.7MB 추가) → ffmpeg 공유 DLL 빌드 검토</li>
-              <li><strong>라이선스 미검토:</strong> 동봉한 ffmpeg는 GPL 빌드라 배포 시 소스 제공 의무 검토 필요. VC++ 런타임은 재배포 조건 확인 필요. 제3자 고지 파일 없음</li>
+              <li>배포 크기: zip 약 193MB (v0.2.1) → ffmpeg 공유 DLL 빌드 검토</li>
+              <li><strong>라이선스:</strong> 앱은 MIT, zip에 <code>THIRD_PARTY_NOTICES.txt</code>(<code>scripts/notices.sh</code>가 GPL v3 전문·FFmpeg 소스 위치·Go 모듈 라이선스를 모음)를 넣음(11-10). 법률 전문가 검토는 받지 않음</li>
               <li>폭 8% 미만의 작은 오탐, 원본에서 이미 흐린 조각 같은 10회 이상 오탐은 남을 수 있음 (클릭으로 빼기)</li>
               <li>짧은 트랙 거르기(0.78)로 사람이 많은 장면의 작은 얼굴 놓침이 늘어남 (NASA 군중 3~6%, 운전 영상 0.20%)</li>
               <li>얼굴 블러를 약하게(8%) 하고 가장자리를 섞어 식별 위험이 조금 늘어남. 확대 비교에서는 눈·코·입 식별 불가였지만 사람 검증 없음</li>
-              <li>얼굴 검출은 CPU만 사용. 강사님 PC 속도 미측정 (번호판 모델 추가 시 GPU(DirectML) 검토)</li>
+              <li>얼굴 검출은 CPU만 사용. 강사님 PC 속도 미측정 (번호판 분석이 느리면 GPU(DirectML) 검토)</li>
               <li>YouTube 변경으로 yt-dlp가 깨질 수 있음. 설치 폴더에 쓰기 권한이 없으면 <code>-U</code> 실패(무시됨)</li>
               <li>WebView2 CDP를 쓸 수 없어 실제 앱 자동 테스트 수단이 없음</li>
               <li>서명 없는 exe라 인터넷·메신저로 받은 zip이면 첫 실행 때 SmartScreen 경고 가능 (로컬 복사 테스트에서는 미발생, 미검증)</li>
@@ -880,8 +889,7 @@
               <li>배포 zip을 다른 PC(또는 새 사용자 계정)에서 풀어 실행 (개발 PC 새 폴더에서는 확인함)</li>
               <li>강사님 사용성 테스트 2회 연속 성공 (PRD 완료 기준)</li>
               <li>번호판 재학습: 강사님 블랙박스 프레임 200~300장을 지금 모델로 미리 상자 그린 뒤 고쳐서 추가</li>
-              <li>feature/auto-mask를 main에 합칠 시점 결정</li>
-              <li>i5급 PC에서 1080p 1분 저장 2분 이내 측정</li>
+                            <li>i5급 PC에서 1080p 1분 저장 2분 이내 측정</li>
             </ul>
           </div>
         </div>
@@ -892,13 +900,15 @@
         <p>개발은 WSL(Linux)에서 하고, Windows용으로 크로스 빌드합니다. Linux용 Wails 앱 빌드에 필요한 GTK/WebKit 개발 패키지는 설치되어 있지 않지만, Windows 크로스 빌드와 바인딩 생성에는 필요하지 않습니다.</p>
         <div class="table-scroll">
           <table>
-            <caption>배포 구성 (2026-09-29 package.sh 실측, feature/auto-mask). 압축은 문서·바탕화면처럼 쓰기 권한이 있는 폴더에 풀어야 yt-dlp 업데이트가 동작합니다.</caption>
+            <caption>배포 구성 (크기는 2026-09-29 package.sh 실측, 모델·고지 줄은 11-30 기준). 압축은 문서·바탕화면처럼 쓰기 권한이 있는 폴더에 풀어야 yt-dlp 업데이트가 동작합니다.</caption>
             <thead><tr><th>경로 (zip 안)</th><th>크기</th><th>역할</th><th>없으면</th></tr></thead>
             <tbody>
               <tr><td><code>운전영상편집기\운전영상편집기.exe</code></td><td>11MB</td><td>앱 본체, 화면(HTML/JS/CSS) 내장</td><td>-</td></tr>
               <tr><td><code>bin\yt-dlp.exe</code> + <code>bin\deno.exe</code></td><td>17MB + 93MB</td><td>유튜브 다운로드, YouTube 추출용 JS 런타임</td><td>"프로그램 파일 일부가 없습니다" 안내 (zip 안에서 바로 실행했으면 "압축을 풀지 않고 실행하셨습니다" 안내)</td></tr>
               <tr><td><code>bin\ffmpeg.exe</code> + <code>bin\ffprobe.exe</code></td><td>157MB + 157MB</td><td>자르기·블러·저장, 영상 정보 조회 (정적 빌드, DLL 불필요)</td><td>같은 안내</td></tr>
-              <tr><td><code>bin\onnxruntime.dll</code> + VC++ DLL 4개 + <code>bin\models\face_yunet_2026may.onnx</code></td><td>16MB + 0.7MB + 0.2MB</td><td>얼굴 자동 가리기 (브랜치). DLL은 SetDllDirectory로 bin\에서 로드</td><td>얼굴 찾기 누를 때 파일 없음 안내, 런타임 로드 실패 시 VC++ 안내</td></tr>
+              <tr><td><code>bin\onnxruntime.dll</code> + VC++ DLL 4개 + <code>bin\models\face_yunet_2026may.onnx</code></td><td>16MB + 0.7MB + 0.2MB</td><td>얼굴 자동 가리기. DLL은 SetDllDirectory로 bin\에서 로드</td><td>얼굴 찾기 누를 때 파일 없음 안내, 런타임 로드 실패 시 VC++ 안내</td></tr>
+              <tr><td><code>bin\models\plate_yolox_tiny.onnx</code> + <code>bin\models\object_tracking_vittrack_2023sep.onnx</code> + <code>bin\models\출처.txt</code></td><td>5.5MB + 0.7MB</td><td>번호판 자동 가리기, 움직임 따라가기, 학습 데이터 출처(CC BY 4.0)</td><td>해당 버튼 누를 때 파일 없음 안내</td></tr>
+              <tr><td><code>LICENSE.txt</code> + <code>THIRD_PARTY_NOTICES.txt</code></td><td>-</td><td>앱 MIT 라이선스, 제3자 고지</td><td>-</td></tr>
               <tr><td>(zip에 없음) WebView2 런타임</td><td>-</td><td>화면 표시. Windows 11 기본 포함, Windows 10도 대부분 설치됨</td><td>Wails 기본 설치 안내</td></tr>
               <tr><td>(실행 중 생성) <code>%LOCALAPPDATA%\운전영상편집기\</code></td><td>작업량에 따라</td><td>work(7일 뒤 삭제), logs, settings.json</td><td>-</td></tr>
             </tbody>
@@ -908,14 +918,14 @@
         <div class="command-contract" data-command-contract="v1">
           <h3 data-command-field="purpose">① 코드를 고친 뒤 커밋 전: 전체 검사 실행</h3>
           <dl>
-            <dt>정확한 결과물</dt><dd data-command-field="artifact">결과물 없음(검사만). Go 테스트(루트 + internal 8개 패키지, 65개), mingw cgo로 Windows 대상 go vet·staticcheck, API 명세 최신 검사(<code>go run ./cmd/apispec -check</code>), Go·JS 주석 규칙, Wails 바인딩 재생성 + 프론트 타입 검사(<code>tsc --checkJs</code>), 프론트 Vite 빌드, 헤드리스 Chromium 모의 UI 테스트(가로·세로 각 91항목)를 차례로 실행합니다. 앱 설치·실행·배포는 하지 않습니다.</dd>
+            <dt>정확한 결과물</dt><dd data-command-field="artifact">결과물 없음(검사만). Go 테스트(루트 + internal 9개 패키지, 96개), mingw cgo로 Windows 대상 go vet·staticcheck, API 명세 최신 검사(<code>go run ./cmd/apispec -check</code>), Go·JS 주석 규칙, Wails 바인딩 재생성 + 프론트 타입 검사(<code>tsc --checkJs</code>), 프론트 Vite 빌드, 헤드리스 Chromium 모의 UI 테스트(가로·세로 각 91항목)를 차례로 실행합니다. 앱 설치·실행·배포는 하지 않습니다.</dd>
             <dt>대상·승인</dt><dd data-command-field="scope">사용자 또는 AI가 WSL에서 실행. 확인 창 없음. 필요: Go 1.25, mingw-w64, ffmpeg, node, Playwright Chromium(~/.cache/ms-playwright).</dd>
             <dt>READ</dt><dd data-command-field="read">저장소 소스, Go 모듈 캐시, npm 레지스트리(처음 한 번, typescript 포함), Playwright Chromium, <code>tools/linux</code>(ffmpeg·onnxruntime·모델), <code>wails</code> CLI(바인딩 생성)</dd>
             <dt>CREATE</dt><dd data-command-field="create">임시: 테스트 임시 폴더(자동 삭제). 영속: <code>scripts/qa/node_modules</code>, <code>scripts/qa/.cache</code>(테스트 영상, staticcheck, 스크린샷), <code>frontend/dist</code>, Go 빌드 캐시. 모두 git 무시</dd>
             <dt>UPDATE</dt><dd data-command-field="update"><code>frontend/dist</code>를 새로 빌드합니다. <code>frontend/wailsjs/</code> 바인딩을 Go 코드에서 다시 만들고 권한을 644로 맞춥니다(Go API가 바뀌었으면 git 변경으로 나타남). 그 밖의 소스 파일과 <code>docs/api.json</code>은 바꾸지 않습니다(명세가 낡았으면 실패만 함).</dd>
             <dt>DELETE</dt><dd data-command-field="delete">자동: 테스트 임시 폴더. 영속 삭제: 없음</dd>
             <dt>NO CHANGE</dt><dd data-command-field="no-change">git 커밋, Windows 쪽 파일, %LOCALAPPDATA%, 원격 저장소</dd>
-            <dt>성공</dt><dd data-command-field="success">모든 패키지 <code>ok</code>, vet·staticcheck <code>ok</code>, <code>API 명세 최신</code>, 주석 규칙 <code>위반 0</code>, 프론트 타입 <code>ok</code>, <code>wide: 통과 91/91</code>, <code>tall: 통과 91/91</code>. 종료 코드 0</dd>
+            <dt>성공</dt><dd data-command-field="success">모든 패키지 <code>ok</code>, vet·staticcheck <code>ok</code>, <code>API 명세 최신</code>, 주석 규칙 <code>위반 0</code>, 프론트 타입 <code>ok</code>, <code>wide: 통과 154/154</code>, <code>tall: 통과 154/154</code>, <code>short: 통과 154/154</code>(노트북 높이 645px). 종료 코드 0</dd>
             <dt>실패</dt><dd data-command-field="failure">첫 실패 단계에서 멈추거나(Go·명세·주석·타입), UI 실패 항목만 출력하고 종료 코드 1. 명세가 낡았으면 <code>go run ./cmd/apispec</code>로 다시 만들라는 안내가 나옵니다. 잔여물은 위 캐시와 재생성된 바인딩뿐이라 정리 불필요</dd>
             <dt>재실행</dt><dd data-command-field="retry">몇 번이든 그대로 다시 실행해도 됩니다. 캐시는 재사용됩니다.</dd>
           </dl>
@@ -930,16 +940,16 @@
           <h3 data-command-field="purpose">② Windows 실사용 테스트 전: 배포 폴더와 zip 만들기</h3>
           <dl>
             <dt>정확한 결과물</dt><dd data-command-field="artifact">
-              Windows 10/11 x64 GUI 실행 파일 <code>운전영상편집기.exe</code>(Go 1.25.5, Wails v2.16.0, <strong>cgo + mingw-w64</strong>, <code>-trimpath -ldflags "-s -w"</code>, 프론트 Vite 빌드 내장) + <code>bin\</code>(yt-dlp, ffmpeg, ffprobe, deno, onnxruntime.dll 1.29.0, VC++ 런타임 DLL 4개) + <code>bin\models\face_yunet_2026may.onnx</code>.
+              Windows 10/11 x64 GUI 실행 파일 <code>운전영상편집기.exe</code>(Go 1.25.5, Wails v2.16.0, <strong>cgo + mingw-w64</strong>, <code>-trimpath -ldflags "-s -w"</code>, 프론트 Vite 빌드 내장) + <code>bin\</code>(yt-dlp, ffmpeg, ffprobe, deno, onnxruntime.dll 1.29.0, VC++ 런타임 DLL 4개) + <code>bin\models\</code>(얼굴·번호판·추적 모델, 출처.txt) + <code>LICENSE.txt</code>·<code>THIRD_PARTY_NOTICES.txt</code>.
               실행하려면 대상 PC에 WebView2 런타임이 있어야 합니다. 설치 파일이나 코드 서명은 없습니다.
-              <strong>결과물을 만들기만 하고 실행·설치·배포하지 않습니다.</strong> 도구 버전은 <code>tools/windows/</code>에 이미 받아 둔 파일을 그대로 씁니다(2026-09-28 기준 yt-dlp 2026.08.19). 파일이 없으면 최신 릴리스를 새로 받습니다.
+              <strong>결과물을 만들기만 하고 실행·설치·배포하지 않습니다.</strong> 도구 버전은 <code>tools/windows/</code>에 이미 받아 둔 파일을 그대로 씁니다(2026-09-28 기준 yt-dlp 2026.08.19). 도구·얼굴·추적 모델 파일이 없으면 최신 릴리스를 새로 받습니다. 번호판 모델(<code>tools/models/plate_yolox_tiny.onnx</code>)은 직접 학습한 것이라 없으면 오류로 멈춥니다.
             </dd>
             <dt>대상·승인</dt><dd data-command-field="scope">사용자 또는 AI가 WSL의 저장소 루트에서 실행. 확인 창 없음. 대상은 저장소 안 <code>build/</code>, <code>frontend/</code>, <code>dist/운전영상편집기</code>, <code>dist/운전영상편집기.zip</code>.</dd>
             <dt>READ</dt><dd data-command-field="read">저장소 소스, <code>tools/windows/</code>·<code>tools/models/</code>, npm 레지스트리, Go 모듈 캐시. 없으면 GitHub 릴리스(<code>fetch-tools.sh windows·ml</code>)와 <code>C:\Windows\System32</code>의 VC++ DLL(<code>fetch-tools.sh vcrt</code>). mingw-w64와 WSL <code>python3</code> 필요.</dd>
             <dt>CREATE</dt><dd data-command-field="create">임시: 없음. 영속: <code>build/bin/simpleEdit.exe</code>, <code>frontend/dist/</code>, <code>frontend/node_modules/</code>, <code>dist/운전영상편집기/</code>(exe + bin\), <code>dist/운전영상편집기.zip</code>. 도구가 없었다면 <code>tools/windows/</code>.</dd>
             <dt>UPDATE</dt><dd data-command-field="update"><code>frontend/wailsjs/</code> 바인딩을 다시 생성하고 권한을 644로 되돌립니다(Go API가 바뀌었으면 git 변경으로 나타남). <code>frontend/package.json.md5</code>도 갱신합니다(git 무시).</dd>
             <dt>DELETE</dt><dd data-command-field="delete">자동: <code>-clean</code>으로 <code>build/bin/</code>를 비움. 영속 삭제: 이전 <code>dist/운전영상편집기/</code> 폴더와 이전 zip을 지우고 새로 만듭니다.</dd>
-            <dt>NO CHANGE</dt><dd data-command-field="no-change">Windows 테스트 폴더(%TEMP%\simpleEdit-P3 등, 따로 복사해야 함), %LOCALAPPDATA%\운전영상편집기(설정·로그·작업 파일), 원격 저장소, git 커밋</dd>
+            <dt>NO CHANGE</dt><dd data-command-field="no-change">Windows 테스트 폴더(바탕 화면\운전영상편집기, 따로 복사해야 함), %LOCALAPPDATA%\운전영상편집기(설정·로그·작업 파일), 원격 저장소, git 커밋</dd>
             <dt>성공</dt><dd data-command-field="success">마지막 줄 <code>완료: …/dist/운전영상편집기</code>와 zip 크기 출력. 2026-09-29 실측: zip 189MB, zip 안 한글 이름에 UTF-8 플래그. <code>dist/</code>는 git에서 무시됩니다.</dd>
             <dt>실패</dt><dd data-command-field="failure"><code>set -euo pipefail</code>로 첫 오류에서 멈춥니다. 빌드 중 실패하면 이전 dist가 남습니다. dist 복사 중 실패하면 반쯤 만든 <code>dist/운전영상편집기/</code>가 남을 수 있으니, 다시 실행해 덮어씁니다.</dd>
             <dt>재실행</dt><dd data-command-field="retry">같은 명령을 그대로 다시 실행하면 됩니다. 출력 경로는 고정이고 매번 새로 만듭니다.</dd>
@@ -957,17 +967,19 @@
         <h2>12. 인수인계와 AI 실행 명세</h2>
         <h3>인수인계 체크리스트</h3>
         <ul class="checklist">
-          <li class="done">PRD F1–F5 구현, main에 push (최신 e064c4a, 새 clone 빌드 확인)</li>
+          <li class="done">PRD F1–F5 구현, main에 push (e064c4a에서 새 clone 빌드 확인)</li>
           <li class="done">PRD 1단계 기술 검증 4개 항목 통과</li>
           <li class="done">두 차례 코드 점검(죽은 코드·논리 오류) 반영, staticcheck·주석 규칙 위반 0</li>
-          <li class="done">2차 범위 P0–P2 완료, P3 얼굴 자동 가리기 구현 (feature/auto-mask 0fafffc)</li>
+          <li class="done">2차 범위 P0–P2 완료, P3 얼굴 자동 가리기 구현 (0fafffc)</li>
+          <li class="done">번호판 모델 학습·연결(P4·P5, 10-05), 움직임 따라가기(10-06), 여러 구간 이어 붙이기(11-27), main 병합과 Releases 배포(v0.2.1)</li>
           <li class="done">사용자 실사용 확인, 신고된 건물 오탐 원인 확정·수정</li>
           <li class="done">긴 영상 멈춤, 분석 속도, 짧은 오탐, 구간 재자름 시 가림 초기화, 바탕화면 미표시 신고 수정 (78854e9, 5b30d41, 0fafffc)</li>
           <li class="done">블러(얼굴 타원·가장자리 섞기), 저장 단계 덮어쓰기·확인 창, API 명세 생성·프론트 타입 검사</li>
           <li>소리 없애기·트랙 빼기·같은 파일 덮어쓰기 실제 앱 확인</li>
           <li>PRD 9.6 검증 세트(사람 라벨) 측정</li>
-          <li>P4 번호판 모델 (Roboflow 데이터, 학습 환경)</li>
-          <li>ffmpeg GPL·VC++ 재배포 라이선스 검토와 제3자 고지 파일</li>
+          <li class="done">P4 번호판 모델 (Roboflow 데이터, Colab 학습)</li>
+          <li class="done">MIT 라이선스와 제3자 고지 파일(THIRD_PARTY_NOTICES.txt)</li>
+          <li>번호판 재학습(강사님 블랙박스 프레임, 표지판·건물 배경 추가)</li>
           <li class="done"><code>scripts/package.sh</code>로 zip을 만들고 개발 PC의 새 폴더에 풀어 실행 확인</li>
           <li>zip을 다른 PC(강사님 PC 또는 새 계정)에서 풀어 실행, SmartScreen·백신 반응 확인</li>
           <li>zip 안의 exe를 바로 더블클릭 → "영상 받기"로 압축 풀기 안내 문구 화면 확인</li>
@@ -981,7 +993,7 @@
             <li>프론트는 바닐라 JS를 쓰고 기능별 모듈로 나눕니다(steps, ui, mask, media, util).</li>
             <li>사용자의 실제 마우스·클립보드·창 포커스를 조작하는 테스트는 먼저 허락을 받습니다. 스크린샷만 찍는 것은 괜찮습니다.</li>
             <li>WSL에서 개발하고 Windows용으로 크로스 빌드해 Windows 쪽에서 실행을 확인합니다(cgo, mingw-w64).</li>
-            <li>2차 범위는 feature/auto-mask 브랜치에서 진행하고, 커밋·push는 사용자가 요청할 때 합니다.</li>
+            <li>개발은 feature/auto-mask 브랜치에서 하고, 커밋·push·PR·병합은 사용자가 요청할 때 합니다.</li>
             <li>검사 도구는 저장소에 둡니다(scratchpad는 /tmp라 지워짐). 커밋 전에 <code>scripts/qa/run.sh</code>.</li>
             <li>Go API(App 메서드, 요청·응답 구조체, <code>ev…</code> 이벤트, <code>msg…</code> 문장)를 바꾸면 <code>go run ./cmd/apispec</code>로 명세를 다시 만듭니다. 명세는 손으로 고치지 않습니다.</li>
             <li>얼굴 인식 설정(점수, 짧은 트랙, 블러 세기)을 바꿀 때는 <code>devcli facecheck</code>로 NASA·운전 영상 놓침을 먼저 재고, 놓침이 늘면 사용자에게 수치로 묻습니다.</li>
@@ -993,17 +1005,17 @@
 역할: SimpleEdit(운전 영상 편집기, Go + Wails v2) 유지보수 개발자
 목표: PRD 8장(MVP)·9장(2차 범위)의 남은 작업을 돕고, 사용자가 알려 준 문제를 고친다.
 이미 증명된 것:
-  - F1–F5 구현(main), 2차 범위 P0–P3(feature/auto-mask)
-  - YuNet(2026may) Go 추론 = OpenCV. 현재 설정 놓침(유사 정답): NASA 6.11%/3.47%, 운전 영상 0.20%
-  - scripts/qa/run.sh 전체 통과(Go 65개, vet·staticcheck, API 명세, 주석, tsc, UI 91×2)
+  - F1–F5, 2차 범위(얼굴·번호판·움직임 따라가기), 여러 구간 이어 붙이기 구현, main 병합, v0.2.1 배포
+  - YuNet(2026may) Go 추론 = OpenCV. 현재 설정 놓침(유사 정답): NASA 6.45%/5.26%, 운전 영상 0.20%
+  - scripts/qa/run.sh 전체 통과(Go 96개, vet·staticcheck, API 명세, 주석, tsc, UI 154×3)
 먼저 확인:
-  1) git branch·log·status (2차 범위는 feature/auto-mask)
+  1) git branch·log·status (개발 브랜치는 feature/auto-mask)
   2) docs/status_board.html 3장(자동 가리기), 10장(리스크)
   3) 얼굴 오탐·놓침 신고면: devcli facecheck &lt;영상&gt; &lt;시작&gt; &lt;끝&gt;로 먼저 측정
   4) 사용자가 실제 Windows 앱에서 본 증상과 %LOCALAPPDATA%\운전영상편집기\logs\app.log
 허용:
   - 저장소 코드 수정, scripts/qa/run.sh, scripts/package.sh (cgo·mingw)
-  - Windows 테스트 폴더(C:\Users\...\AppData\Local\Temp\simpleEdit-P3)로 빌드 복사
+  - Windows 테스트 폴더(C:\Users\...\OneDrive\바탕 화면\운전영상편집기)로 빌드 복사
     (앱이 실행 중이면 복사하지 말고 사용자에게 알린다)
   - 창 스크린샷만 찍는 확인
 금지:
@@ -1027,7 +1039,7 @@
         <h2>13. 참고와 증거 한계</h2>
         <ul>
           <li>요구사항: <a href="PRD.md">docs/PRD.md</a></li>
-          <li>코드 기준: main <code>e064c4a</code>, feature/auto-mask <code>0fafffc</code>. 69bf6da·d909c94는 <code>internal/tools</code>가 빠져 있어 단독으로는 빌드되지 않습니다.</li>
+          <li>코드 기준: v0.2.1(<code>06cfe31</code>, main <code>a5dea48</code>). 3·4·8장 측정값은 측정 날짜 기준입니다. 69bf6da·d909c94는 <code>internal/tools</code>가 빠져 있어 단독으로는 빌드되지 않습니다.</li>
           <li>API 명세: <a href="api.json">docs/api.json</a> (Go 코드에서 생성)</li>
           <li>얼굴 측정은 유사 정답(같은 검출기, 1280px, 점수 0.6) 기준입니다. NASA 퍼블릭 도메인 영상 2구간(0~20초, 64~84초), 운전 강의 영상(iouDoiJWeA4) 10:00부터 60초, 사용자 신고 구간 2곳만 측정했습니다. NASA 영상은 09-30에 같은 주소에서 다시 받았습니다.</li>
           <li>"식별 불가"는 개발 중 확대 이미지를 눈으로 본 판단이며, 사람 여러 명의 검증이나 얼굴 인식 모델로 시험한 결과가 아닙니다.</li>
@@ -1040,7 +1052,7 @@
       </section>
     </main>
 
-    <footer>SimpleEdit 상태판 · 2026-09-30 KST 갱신 · 확정/미확정 구분은 실제 실행 관측 여부 기준 · 내부 개발 문서</footer>
+    <footer>SimpleEdit 상태판 · 2026-12-14 KST 갱신 · 확정/미확정 구분은 실제 실행 관측 여부 기준 · 내부 개발 문서</footer>
     <script>
       (() => {
         const status = document.querySelector('.copy-status');
