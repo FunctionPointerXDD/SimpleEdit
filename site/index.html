@@ -1,0 +1,358 @@
+<!doctype html>
+<!--
+  운전영상편집기 다운로드·사용 안내 페이지(GitHub Pages, .github/workflows/pages.yml이 site/를 올림).
+  다운로드 버튼은 열릴 때 GitHub API로 최신 릴리스의 zip을 찾아 버전·크기·날짜를 채운다.
+  API를 못 읽으면 버튼은 그대로 Releases 최신 페이지로 간다. 새 버전은 Releases에만 올리면 된다.
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>운전 영상 편집기</title>
+<meta name="description" content="유튜브나 내 컴퓨터 영상을 4단계로 자르고, 얼굴과 번호판을 자동으로 가려 MP4로 저장하는 무료 Windows 프로그램">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E3A8A'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23FFD666'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E3A8A;--navy-2:#33509E;--ink:#14213D;--muted:#4A5568;--soft:#8A94A6;
+  --bg:#F6F8FC;--card:#FFFFFF;--line:#D6DEEB;--blue:#1D4ED8;--sky:#C7D5F5;
+  --gold:#FFD666;--tip:#DFF5EF;--tip-ink:#0B5E55;--warn:#FFF6E0;--warn-line:#F3CD8B;--warn-ink:#7A3A05;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue)}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0;line-height:1.25}
+p{margin:0}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(30,58,138,.97);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-weight:900;font-size:19px;color:#fff;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav a{color:var(--sky);text-decoration:none;font-size:16px;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.top nav a:hover{background:var(--navy-2);color:#fff}
+
+.hero{background:var(--navy);color:#F6F8FC;padding:72px 0 88px}
+.badge{display:inline-block;font-size:15px;font-weight:700;color:var(--ink);background:var(--gold);padding:6px 16px;border-radius:999px}
+.hero h1{font-size:clamp(40px,7vw,72px);font-weight:900;margin:22px 0 18px}
+.hero .sub{font-size:clamp(19px,2.4vw,24px);color:var(--sky);max-width:760px}
+.dl{margin-top:40px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.btn-dl{display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:900;font-size:24px;padding:20px 34px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .15s}
+.btn-dl:hover{transform:translateY(-2px)}
+.btn-dl svg{width:30px;height:30px;flex:none}
+.dl-meta{font-size:16px;color:var(--sky);line-height:1.6}
+.dl-meta b{color:#fff}
+.hero .more{margin-top:22px;font-size:16px;color:var(--sky)}
+.hero .more a{color:#fff}
+
+section{padding:80px 0;scroll-margin-top:60px}
+section.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-size:16px;font-weight:700;color:var(--blue);margin-bottom:10px}
+h2.t{font-size:clamp(28px,4vw,40px);font-weight:900}
+.lead{font-size:19px;color:var(--muted);margin-top:14px;max-width:760px}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:40px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:26px 24px}
+.alt .card{background:var(--bg)}
+.card .n{font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px}
+.card h3{font-size:22px;font-weight:900;margin-bottom:8px}
+.card p{color:var(--muted);font-size:17px}
+
+.install{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;counter-reset:s}
+.install .card{position:relative;padding-top:64px}
+.install .card::before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:24px;width:34px;height:34px;border-radius:50%;background:var(--navy);color:#fff;font-weight:900;display:grid;place-items:center;font-size:18px}
+.note{margin-top:24px;background:var(--warn);border:2px solid var(--warn-line);border-radius:16px;padding:20px 24px;color:var(--warn-ink)}
+.note h3{font-size:19px;margin-bottom:6px;color:var(--warn-ink)}
+.req{margin-top:18px;font-size:16px;color:var(--muted)}
+
+.step{margin-top:56px}
+.step-head{display:flex;align-items:center;gap:16px;background:var(--navy);color:#fff;border-radius:16px 16px 0 0;padding:16px 24px}
+.step-head .num{font-size:26px;font-weight:900;color:var(--sky);white-space:nowrap}
+.step-head h3{font-size:24px;font-weight:900}
+.step-body{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:32px;background:#fff;border:2px solid var(--line);border-top:none;border-radius:0 0 16px 16px;padding:28px}
+.shot{border:2px solid var(--line);border-radius:12px;background:#fff;width:100%;height:auto}
+.shot-cap{font-size:14px;color:var(--soft);margin-top:8px}
+.how ol{margin:0;padding-left:26px}
+.how li{margin-bottom:10px}
+.how li::marker{font-weight:900;color:var(--blue)}
+.tip{background:var(--tip);color:var(--tip-ink);border-radius:14px;padding:16px 20px;margin-top:16px;font-size:16.5px}
+.sub-h{font-size:19px;font-weight:900;margin:22px 0 10px;color:var(--navy)}
+.sub-h:first-child{margin-top:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:20px;align-items:start}
+
+.qa{width:100%;border-collapse:collapse;margin-top:36px;background:#fff;border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+.qa th{text-align:left;font-size:15px;color:var(--muted);background:#E8EEF8;padding:12px 20px}
+.qa td{padding:16px 20px;border-top:1px solid var(--line);vertical-align:top}
+.qa td:first-child{font-weight:700;width:36%}
+.qa td:last-child{color:var(--muted)}
+
+.info{background:var(--ink);color:#F6F8FC}
+.info .eyebrow{color:var(--gold)}
+.info h2.t{color:#F6F8FC}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:36px}
+.cols h3{font-size:19px;color:var(--gold);margin:0 0 10px}
+.cols p,.cols li{color:var(--sky);font-size:16.5px}
+.cols ul{margin:0;padding-left:20px}
+.cols a{color:#fff}
+.cols .gap{margin-top:28px}
+footer{background:var(--ink);color:var(--soft);font-size:14px;border-top:1px solid #2A3A5E;padding:24px 0 40px}
+footer a{color:var(--sky)}
+
+@media (max-width:900px){
+  .cards{grid-template-columns:1fr 1fr}
+  .install{grid-template-columns:1fr}
+  .step-body{grid-template-columns:1fr}
+  .cols{grid-template-columns:1fr;gap:28px}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .top nav{display:none}
+  .hero{padding:48px 0 60px}
+  .cards{grid-template-columns:1fr}
+  .btn-dl{width:100%;justify-content:center;font-size:21px;padding:18px 20px}
+  section{padding:56px 0}
+  .step-body{padding:18px}
+  .pair{grid-template-columns:1fr}
+  .pair img{max-width:220px}
+  .qa td:first-child{width:auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">운전 영상 편집기</a>
+    <nav aria-label="페이지 안">
+      <a href="#install">설치</a>
+      <a href="#guide">사용 방법</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#info">문의</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="badge">무료 · 설치 없이 바로 실행</span>
+    <h1>운전 영상 편집기</h1>
+    <p class="sub">유튜브나 내 컴퓨터의 영상을 4단계로 자르고, 얼굴과 번호판을 자동으로 가려 MP4로 저장합니다. 복잡한 편집 프로그램 없이 화면 안내만 따라가면 됩니다.</p>
+    <div class="dl">
+      <a id="dl-btn" class="btn-dl" href="https://github.com/FunctionPointerXDD/SimpleEdit/releases/latest">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
+        <span id="dl-label">Windows용 내려받기</span>
+      </a>
+      <p class="dl-meta" id="dl-meta">Windows 10 / 11 (64비트) · zip 파일</p>
+    </div>
+    <p class="more">처음이세요? <a href="#install">설치 방법</a>부터 보세요. · <a href="https://claude.ai/artifact/VY96PCwWRUnojmkTo2Hzvo" target="_blank" rel="noopener">사용 가이드를 슬라이드로 보기</a> · <a href="https://github.com/FunctionPointerXDD/SimpleEdit/releases">지난 버전</a></p>
+  </div>
+</div>
+
+<main>
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow">이 프로그램으로 할 수 있는 일</p>
+    <h2 class="t">강의용 주행 영상을 네 단계로 만듭니다</h2>
+    <p class="lead">블랙박스·주행 영상으로 강의 자료를 만드는 교통 안전 강사님을 위해 만들었습니다. 한 화면에 한 단계만 보여 주고, 버튼과 글자를 크게 만들었습니다.</p>
+    <div class="cards">
+      <div class="card"><p class="n">1. 불러오기</p><h3>영상 가져오기</h3><p>유튜브 주소를 붙여넣거나 내 컴퓨터의 영상을 엽니다.</p></div>
+      <div class="card"><p class="n">2. 자르기</p><h3>필요한 부분만</h3><p>시작과 끝을 버튼으로 정합니다. 여러 부분을 골라 이어 붙일 수도 있습니다.</p></div>
+      <div class="card"><p class="n">3. 가리기</p><h3>얼굴·번호판 자동</h3><p>얼굴과 번호판을 찾아 흐리게 가립니다. 원하는 곳을 직접 가릴 수도 있습니다.</p></div>
+      <div class="card"><p class="n">4. 저장</p><h3>MP4 파일로</h3><p>강의에 바로 쓰고 카카오톡으로 보낼 수 있는 MP4로 저장합니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="install" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">설치 방법</p>
+    <h2 class="t">내려받고, 압축 풀고, 실행하면 끝</h2>
+    <p class="lead">설치 과정이 없습니다. 폴더째 지우면 프로그램도 지워집니다.</p>
+    <div class="install">
+      <div class="card"><h3>내려받기</h3><p>위의 노란 <b>내려받기</b> 버튼을 누르면 <code>simpleEdit-…-windows.zip</code> 파일(약 200MB)을 받습니다.</p></div>
+      <div class="card"><h3>압축 풀기</h3><p>받은 zip 파일을 마우스 오른쪽 단추로 누르고 <b>압축 풀기</b>(또는 <b>모두 압축 풀기</b>)를 고릅니다. 바탕화면이나 문서 폴더에 푸세요.</p></div>
+      <div class="card"><h3>실행하기</h3><p><code>운전영상편집기</code> 폴더 안의 <b>운전영상편집기.exe</b>를 두 번 누릅니다. 바로가기가 필요하면 이 파일을 오른쪽 단추로 눌러 만드세요.</p></div>
+    </div>
+    <div class="note">
+      <h3>"Windows의 PC 보호" 파란 창이 뜨면</h3>
+      <p>개인이 만든 무료 프로그램이라 인증서 서명이 없어서, 처음 실행할 때 이 창이 뜰 수 있습니다. 창 안의 <b>추가 정보</b>를 누르고 <b>실행</b>을 누르세요. 한 번만 하면 됩니다.</p>
+    </div>
+    <p class="req">필요한 것: Windows 10 또는 11(64비트), 유튜브 영상을 받을 때 인터넷 연결. <code>bin</code> 폴더는 실행 파일 옆에 그대로 두세요. zip 안에서 바로 실행하지 말고 꼭 압축을 푼 뒤 실행하세요.</p>
+  </div>
+</section>
+
+<section id="guide">
+  <div class="wrap">
+    <p class="eyebrow">사용 방법</p>
+    <h2 class="t">네 단계만 차례대로 하면 됩니다</h2>
+    <p class="lead">화면 위쪽에 지금 몇 단계인지 나옵니다. 다 했으면 오른쪽 아래 <b>다음</b>을, 고칠 게 있으면 왼쪽 아래 <b>이전</b>을 누르세요. 무엇을 할지 모르겠으면 화면 위쪽 초록 안내문을 보세요.</p>
+
+    <article class="step">
+      <div class="step-head"><span class="num">1 / 4</span><h3>영상 불러오기</h3></div>
+      <div class="step-body">
+        <div><img class="shot" src="img/step1.webp" width="1400" height="736" loading="lazy" alt="1단계 영상 불러오기 화면. 유튜브 주소 입력칸과 영상 받기 버튼, 최근 받은 영상과 내 컴퓨터 영상 열기 버튼이 있다"></div>
+        <div class="how">
+          <ol>
+            <li>유튜브에서 영상 주소를 복사합니다.</li>
+            <li>입력칸을 마우스 오른쪽 단추로 누르고 <b>붙여넣기</b>를 고릅니다. (Ctrl+V도 됩니다)</li>
+            <li><b>영상 받기</b>를 누릅니다. 최대 1080p로 받습니다.</li>
+            <li>다 받으면 <b>다음</b>을 누릅니다.</li>
+          </ol>
+          <p class="tip"><b>내 컴퓨터에 있는 영상</b>은 "내 컴퓨터 영상 열기", <b>7일 안에 받은 영상</b>은 "최근 받은 영상"으로 다시 받지 않고 엽니다.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="step-head"><span class="num">2 / 4</span><h3>구간 자르기</h3></div>
+      <div class="step-body">
+        <div><img class="shot" src="img/step2.webp" width="1280" height="645" loading="lazy" alt="2단계 구간 자르기 화면. 재생과 앞뒤 이동 버튼, 초록색 여기서 시작과 주황색 여기서 끝 버튼, 오른쪽에 넣은 구간 목록이 있다"><p class="shot-cap">화면 예시는 시험용 영상입니다.</p></div>
+        <div class="how">
+          <ol>
+            <li><b>재생</b>과 앞뒤 이동 버튼으로 시작할 곳을 찾습니다.</li>
+            <li>초록색 <b>여기서 시작</b>을 누릅니다.</li>
+            <li>끝낼 곳으로 옮긴 뒤 주황색 <b>여기서 끝</b>을 누릅니다.</li>
+            <li><b>고른 부분 보기</b>로 확인하고 <b>다음</b>을 누릅니다.</li>
+          </ol>
+          <p class="tip"><b>여러 부분을 이어 붙이려면</b> 한 부분을 고를 때마다 오른쪽 <b>＋ 이 구간 넣기</b>를 누르세요. 최대 10개까지 시간 순서로 이어 붙이고, <b>이어서 보기</b>로 미리 봅니다.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="step-head"><span class="num">3 / 4</span><h3>가릴 곳 정하기</h3></div>
+      <div class="step-body">
+        <div><img class="shot" src="img/step3-face.webp" width="1400" height="734" loading="lazy" alt="3단계 가릴 곳 정하기 화면. 주행 영상 속 사람 얼굴이 흐리게 가려지고 주황색 동그라미로 표시되어 있다"></div>
+        <div class="how">
+          <p class="sub-h">얼굴</p>
+          <ol>
+            <li>이 화면에 오면 얼굴을 자동으로 찾아 흐리게 가립니다. 찾은 얼굴은 주황 동그라미로 보입니다.</li>
+            <li><b>재생</b>을 눌러 동그라미가 얼굴을 잘 따라가는지 봅니다.</li>
+            <li>잘못 가린 곳은 주황 동그라미를 눌러 뺍니다.</li>
+          </ol>
+          <p class="sub-h">번호판</p>
+          <div class="pair">
+            <ol>
+              <li>오른쪽 <b>번호판 가리기</b>를 누릅니다.</li>
+              <li>끝날 때까지 기다립니다. 구간이 길수록 오래 걸립니다.</li>
+              <li><b>재생</b>해서 잘 가려졌는지 봅니다.</li>
+            </ol>
+            <img class="shot" src="img/step3-panel.webp" width="416" height="662" loading="lazy" alt="3단계 화면 오른쪽의 자동으로 가리기 메뉴. 얼굴 다시 찾기, 얼굴 가리기 끄기, 번호판 가리기 버튼이 있다">
+          </div>
+        </div>
+      </div>
+      <div class="step-body" style="border-radius:0 0 16px 16px;margin-top:-2px">
+        <div><img class="shot" src="img/step3-follow.webp" width="1280" height="645" loading="lazy" alt="직접 가리기 화면. 영상 위에 그린 네모와 오른쪽의 여기서부터, 여기까지, 항상 가리기, 움직임 따라가기 버튼"><p class="shot-cap">화면 예시는 시험용 영상입니다.</p></div>
+        <div class="how">
+          <p class="sub-h">직접 가리기</p>
+          <ol>
+            <li>자동으로 못 찾은 곳은 영상 위에 마우스로 <b>네모를 그려</b> 가립니다(최대 10개).</li>
+            <li>처음엔 구간 내내 가립니다. 일부 시간만 가리려면 <b>여기서부터</b>·<b>여기까지</b>를 누릅니다.</li>
+            <li>움직이는 차의 번호판처럼 따라가야 하면 <b>움직임 따라가기</b>를 누릅니다. 놓치면 그 시각을 알려 주니, 그 장면에서 다시 그리세요.</li>
+          </ol>
+          <p class="tip">가릴 것이 없으면 그냥 <b>다음</b>을 누르세요. 소리를 빼려면 오른쪽 메뉴 아래쪽의 <b>소리 없애기</b>를 누릅니다.</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="step">
+      <div class="step-head"><span class="num">4 / 4</span><h3>저장하기</h3></div>
+      <div class="step-body">
+        <div><img class="shot" src="img/step4.webp" width="1400" height="736" loading="lazy" alt="4단계 저장하기 화면. 자른 구간, 자동 가림, 소리, 직접 가린 곳 요약과 파일 이름 입력칸, 저장 위치 바꾸기와 저장하기 버튼이 있다"></div>
+        <div class="how">
+          <ol>
+            <li>자른 구간, 자동 가림, 소리를 한 번 더 확인합니다.</li>
+            <li>파일 이름을 정합니다. 처음에는 날짜와 시간으로 채워져 있습니다.</li>
+            <li>저장할 곳을 바꾸려면 <b>저장 위치 바꾸기</b>를 누릅니다. 처음엔 바탕화면입니다.</li>
+            <li><b>저장하기</b>를 누르면 MP4 파일로 저장됩니다. 다 되면 <b>저장 폴더 열기</b>로 확인하세요.</li>
+          </ol>
+          <p class="tip">다른 영상을 편집하려면 <b>새 영상 편집하기</b>를 누르면 1단계로 돌아갑니다.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">자주 묻는 질문</p>
+    <h2 class="t">막힐 때는 화면 안내를 먼저 보세요</h2>
+    <table class="qa">
+      <tr><th>이럴 때</th><th>이렇게 하세요</th></tr>
+      <tr><td>"다음" 버튼이 흐리게 보여요</td><td>아직 그 단계를 마치지 않았습니다. 1단계라면 먼저 영상을 받거나 여세요.</td></tr>
+      <tr><td>무엇을 해야 할지 모르겠어요</td><td>화면 위쪽 초록색 안내문이 다음에 할 일을 알려 줍니다.</td></tr>
+      <tr><td>앞 단계를 고치고 싶어요</td><td>왼쪽 아래 "이전"을 누르면 앞 단계로 돌아갑니다.</td></tr>
+      <tr><td>번호판 가리기가 오래 걸려요</td><td>자른 구간이 길수록 오래 걸립니다. 2단계에서 꼭 필요한 부분만 남겨 보세요.</td></tr>
+      <tr><td>자동 가리기가 놓친 곳이 있어요</td><td>저장 전에 재생해서 확인하고, 놓친 곳은 직접 네모를 그려 가리세요. 밤·비 장면이나 아주 먼 번호판은 놓치기 쉽습니다.</td></tr>
+      <tr><td>저장한 파일이 어디 있는지 모르겠어요</td><td>4단계의 "저장 폴더 열기"를 누르세요. 처음 설정은 바탕화면입니다.</td></tr>
+      <tr><td>새 버전이 나왔는지 궁금해요</td><td>이 페이지의 내려받기 버튼은 늘 최신 버전을 받습니다. 새로 받아 압축을 풀고, 예전 폴더는 지워도 됩니다(받아 둔 영상과 설정은 따로 보관됩니다).</td></tr>
+    </table>
+    <div class="note" style="margin-top:28px">
+      <h3>영상 사용 전에 꼭 확인하세요</h3>
+      <p>유튜브 영상은 직접 올렸거나 사용 허락을 받은 것만 쓰세요. 자동 가리기는 놓치는 곳이 있을 수 있으니, 저장한 영상을 공개하기 전에 한 번 더 확인해 주세요.</p>
+    </div>
+  </div>
+</section>
+
+<section id="info" class="info">
+  <div class="wrap">
+    <p class="eyebrow">문의와 라이선스</p>
+    <h2 class="t">누구나 무료로 쓸 수 있습니다</h2>
+    <div class="cols">
+      <div>
+        <h3>문제 신고·건의</h3>
+        <p><a href="https://github.com/FunctionPointerXDD/SimpleEdit/issues">GitHub Issues</a>에 남겨 주세요. 로그 파일(<code>%LOCALAPPDATA%\운전영상편집기\logs\app.log</code>)을 함께 올리면 원인을 찾기 쉽습니다.</p>
+        <h3 class="gap">소스 코드와 라이선스</h3>
+        <p><a href="https://github.com/FunctionPointerXDD/SimpleEdit">GitHub 저장소</a> · 앱 코드는 <a href="https://github.com/FunctionPointerXDD/SimpleEdit/blob/main/LICENSE">MIT 라이선스</a>입니다. 함께 넣은 도구와 모델의 라이선스 전문은 zip 안의 <code>THIRD_PARTY_NOTICES.txt</code>에 있습니다.</p>
+      </div>
+      <div>
+        <h3>함께 쓴 공개 소프트웨어와 데이터</h3>
+        <ul>
+          <li>FFmpeg (영상 처리) · GPL v3</li>
+          <li>yt-dlp (영상 받기) · Unlicense, Deno · MIT</li>
+          <li>ONNX Runtime · MIT</li>
+          <li>YuNet, OpenCV Zoo · MIT (얼굴 찾기)</li>
+          <li>YOLOX-Tiny · Apache-2.0 (번호판 찾기)</li>
+          <li>VitTrack, OpenCV Zoo · Apache-2.0 (움직임 따라가기)</li>
+          <li>번호판 학습 데이터 · CC BY 4.0: "Vehicle Registration Plates" (Augmented Startups, Roboflow Universe), "<a href="https://universe.roboflow.com/hyunjin/korea-car-license-plate">Korea Car License Plate</a>" (hyunjin, Roboflow Universe)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">운전 영상 편집기 · <a href="https://github.com/FunctionPointerXDD/SimpleEdit">FunctionPointerXDD/SimpleEdit</a> · MIT License</div>
+</footer>
+
+<script>
+(async () => {
+  const btn = document.getElementById('dl-btn');
+  const meta = document.getElementById('dl-meta');
+  try {
+    const res = await fetch('https://api.github.com/repos/FunctionPointerXDD/SimpleEdit/releases/latest', {headers: {Accept: 'application/vnd.github+json'}});
+    if (!res.ok) return;
+    const rel = await res.json();
+    const zip = (rel.assets || []).find((a) => /windows\.zip$/i.test(a.name));
+    if (!zip) return;
+    btn.href = zip.browser_download_url;
+    const mb = Math.round(zip.size / 1048576);
+    const d = new Date(rel.published_at);
+    const date = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`;
+    meta.innerHTML = '';
+    meta.append(
+      Object.assign(document.createElement('b'), {textContent: `${rel.tag_name} · ${mb}MB`}),
+      document.createElement('br'),
+      `${date} 공개 · Windows 10 / 11 (64비트) · `,
+      Object.assign(document.createElement('a'), {href: rel.html_url, textContent: '이번 버전에서 바뀐 점', style: 'color:#fff'}),
+    );
+  } catch (e) {
+  }
+})();
+</script>
+</body>
+</html>
