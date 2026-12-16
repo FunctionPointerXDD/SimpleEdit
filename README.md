@@ -9,6 +9,8 @@
 
 ## 받기와 실행
 
+다운로드와 사용 안내 페이지: **https://functionpointerxdd.github.io/SimpleEdit/** (`site/`, main에 합치면 `.github/workflows/pages.yml`이 올림)
+
 1. [Releases](https://github.com/FunctionPointerXDD/SimpleEdit/releases)에서 `simpleEdit-<버전>-windows.zip`을 받습니다(압축을 풀면 `운전영상편집기` 폴더가 나옵니다).
 2. 원하는 곳에 압축을 풀고 `운전영상편집기.exe`를 실행합니다. 설치는 필요 없습니다.
 3. 바탕화면 바로가기가 필요하면 `운전영상편집기.exe`를 마우스 오른쪽 단추로 눌러 직접 만듭니다.
