@@ -11,11 +11,12 @@
 
 다운로드와 사용 안내 페이지: **https://functionpointerxdd.github.io/SimpleEdit/** (`site/`, main에 합치면 `.github/workflows/pages.yml`이 올림)
 
-1. [Releases](https://github.com/FunctionPointerXDD/SimpleEdit/releases)에서 `simpleEdit-<버전>-windows.zip`을 받습니다(압축을 풀면 `운전영상편집기` 폴더가 나옵니다).
-2. 원하는 곳에 압축을 풀고 `운전영상편집기.exe`를 실행합니다. 설치는 필요 없습니다.
-3. 바탕화면 바로가기가 필요하면 `운전영상편집기.exe`를 마우스 오른쪽 단추로 눌러 직접 만듭니다.
+1. [Releases](https://github.com/FunctionPointerXDD/SimpleEdit/releases)에서 `simpleEdit-<버전>-windows-setup.exe`를 받아 실행합니다.
+2. 관리자 권한 없이 `%LOCALAPPDATA%\Programs\운전영상편집기`에 설치되고, 바탕화면·시작 메뉴 아이콘이 생깁니다.
+3. 제거는 Windows 설정 → 앱에서 합니다. 받아 둔 영상·설정(`%LOCALAPPDATA%\운전영상편집기`)은 지울지 물어봅니다.
 
-`bin\` 폴더(yt-dlp, FFmpeg, ONNX Runtime, VC++ 런타임, 모델)는 실행 파일 옆에 그대로 두어야 합니다.
+설치 없이 쓰려면 같은 릴리스의 `simpleEdit-<버전>-windows.zip`을 풀어 `운전영상편집기.exe`를 실행합니다.
+앱은 실행 파일 옆 `bin\`(yt-dlp, FFmpeg, ONNX Runtime, VC++ 런타임, 모델)을 쓰므로 exe만 따로 옮기면 안 됩니다.
 WebView2 런타임이 없는 PC에서는 처음 실행할 때 Wails 기본 안내가 나옵니다.
 
 ## 사용 방법
@@ -62,17 +63,18 @@ WSL(Linux)에서 개발하고 Windows용으로 크로스 빌드합니다.
 
 - Go 1.25 이상, Node.js(npm), [Wails v2](https://wails.io) CLI
 - mingw-w64: `sudo apt install gcc-mingw-w64-x86-64` (ONNX Runtime 바인딩이 cgo라 필요)
-- 외부 도구 받기: `scripts/fetch-tools.sh windows`, `ml`, `vcrt`, `linux` → `tools/<종류>/`
+- 외부 도구 받기: `scripts/fetch-tools.sh windows`, `ml`, `vcrt`, `linux`, `nsis` → `tools/<종류>/` (`nsis`는 설치 파일 빌더로, sudo 없이 Ubuntu 패키지를 풉니다)
 - 번호판 모델 `tools/models/plate_yolox_tiny.onnx`는 직접 학습한 파일이라 git에 없습니다. `scripts/plate`로 학습·변환해 넣습니다.
 
 ### 빌드와 배포 파일
 
 ```bash
-scripts/package.sh            # dist/운전영상편집기/ 폴더와 dist/운전영상편집기.zip
-scripts/package.sh --no-zip   # 폴더만
+scripts/package.sh                  # dist/운전영상편집기/ 폴더, .zip, 운전영상편집기-설치.exe
+VERSION=0.3.0 scripts/package.sh    # 설치 파일 버전 지정(없으면 가장 최근 git 태그)
+scripts/package.sh --no-zip         # 폴더만
 ```
 
-GitHub Releases에는 zip 이름을 `simpleEdit-<버전>-windows.zip`으로 바꿔 올립니다(첨부 파일 이름은 영문만 됨).
+설치 파일은 `scripts/installer.nsi`(NSIS)로 만듭니다. GitHub Releases에는 이름을 `simpleEdit-<버전>-windows-setup.exe`, `simpleEdit-<버전>-windows.zip`으로 바꿔 올립니다(첨부 파일 이름은 영문만 됨). 안내 페이지 버튼은 setup.exe를 먼저 찾고, 없으면 zip을 받습니다.
 
 ### 검사
 
@@ -118,7 +120,7 @@ scripts/plate/            번호판 YOLOX 학습·ONNX 내보내기·INT8 변환
 ## 라이선스
 
 이 앱의 코드는 [MIT 라이선스](LICENSE)입니다.
-배포 zip에 함께 들어 있는 도구·모델과 실행 파일에 들어간 Go 모듈은 각자의 라이선스를 따르며, 전문은 zip의 `THIRD_PARTY_NOTICES.txt`에 있습니다(`scripts/notices.sh`가 만들고 원문은 [docs/licenses](docs/licenses)).
+배포 파일에 함께 들어 있는 도구·모델과 실행 파일에 들어간 Go 모듈은 각자의 라이선스를 따르며, 전문은 설치 폴더(또는 zip)의 `THIRD_PARTY_NOTICES.txt`에 있습니다(`scripts/notices.sh`가 만들고 원문은 [docs/licenses](docs/licenses)).
 FFmpeg는 GPL v3 빌드이지만 앱은 별도 프로그램으로 실행만 하므로 앱 코드에는 GPL이 적용되지 않습니다.
 
 ### 모델과 외부 도구
@@ -134,4 +136,4 @@ FFmpeg는 GPL v3 빌드이지만 앱은 별도 프로그램으로 실행만 하�
 | Deno | denoland (yt-dlp 유튜브 처리용) | MIT |
 | VC++ 런타임 DLL 4개 | Microsoft 재배포 가능 패키지 | Microsoft 재배포 조건 |
 
-번호판 학습 데이터 출처(CC BY 4.0 표시)는 [docs/model_notice.txt](docs/model_notice.txt)에 있고, 배포 zip에는 `bin\models\출처.txt`로 들어갑니다.
+번호판 학습 데이터 출처(CC BY 4.0 표시)는 [docs/model_notice.txt](docs/model_notice.txt)에 있고, 배포 파일에는 `bin\models\출처.txt`로 들어갑니다.

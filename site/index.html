@@ -1,7 +1,7 @@
 <!doctype html>
 <!--
   운전영상편집기 다운로드·사용 안내 페이지(GitHub Pages, .github/workflows/pages.yml이 site/를 올림).
-  다운로드 버튼은 열릴 때 GitHub API로 최신 릴리스의 zip을 찾아 버전·크기·날짜를 채운다.
+  다운로드 버튼은 열릴 때 GitHub API로 최신 릴리스의 설치 파일(없으면 zip)을 찾아 버전·크기·날짜를 채운다.
   API를 못 읽으면 버튼은 그대로 Releases 최신 페이지로 간다. 새 버전은 Releases에만 올리면 된다.
 -->
 <html lang="ko">
@@ -137,7 +137,7 @@ footer a{color:var(--sky)}
 
 <div class="hero">
   <div class="wrap">
-    <span class="badge">무료 · 설치 없이 바로 실행</span>
+    <span class="badge">무료 · 설치 파일 한 번이면 끝</span>
     <h1>운전 영상 편집기</h1>
     <p class="sub">유튜브나 내 컴퓨터의 영상을 4단계로 자르고, 얼굴과 번호판을 자동으로 가려 MP4로 저장합니다. 복잡한 편집 프로그램 없이 화면 안내만 따라가면 됩니다.</p>
     <div class="dl">
@@ -145,7 +145,7 @@ footer a{color:var(--sky)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>
         <span id="dl-label">Windows용 내려받기</span>
       </a>
-      <p class="dl-meta" id="dl-meta">Windows 10 / 11 (64비트) · zip 파일</p>
+      <p class="dl-meta" id="dl-meta">Windows 10 / 11 (64비트) · 설치 파일</p>
     </div>
     <p class="more">처음이세요? <a href="#install">설치 방법</a>부터 보세요. · <a href="https://claude.ai/artifact/VY96PCwWRUnojmkTo2Hzvo" target="_blank" rel="noopener">사용 가이드를 슬라이드로 보기</a> · <a href="https://github.com/FunctionPointerXDD/SimpleEdit/releases">지난 버전</a></p>
   </div>
@@ -169,18 +169,18 @@ footer a{color:var(--sky)}
 <section id="install" class="alt">
   <div class="wrap">
     <p class="eyebrow">설치 방법</p>
-    <h2 class="t">내려받고, 압축 풀고, 실행하면 끝</h2>
-    <p class="lead">설치 과정이 없습니다. 폴더째 지우면 프로그램도 지워집니다.</p>
+    <h2 class="t">내려받고, 설치하고, 바탕화면에서 실행</h2>
+    <p class="lead">관리자 암호를 묻지 않습니다. 설치하면 바탕화면에 아이콘이 생깁니다.</p>
     <div class="install">
-      <div class="card"><h3>내려받기</h3><p>위의 노란 <b>내려받기</b> 버튼을 누르면 <code>simpleEdit-…-windows.zip</code> 파일(약 200MB)을 받습니다.</p></div>
-      <div class="card"><h3>압축 풀기</h3><p>받은 zip 파일을 마우스 오른쪽 단추로 누르고 <b>압축 풀기</b>(또는 <b>모두 압축 풀기</b>)를 고릅니다. 바탕화면이나 문서 폴더에 푸세요.</p></div>
-      <div class="card"><h3>실행하기</h3><p><code>운전영상편집기</code> 폴더 안의 <b>운전영상편집기.exe</b>를 두 번 누릅니다. 바로가기가 필요하면 이 파일을 오른쪽 단추로 눌러 만드세요.</p></div>
+      <div class="card"><h3>내려받기</h3><p>위의 노란 <b>내려받기</b> 버튼을 누르면 <code>simpleEdit-…-windows-setup.exe</code> 파일(약 150MB)을 받습니다.</p></div>
+      <div class="card"><h3>설치하기</h3><p>받은 파일을 두 번 누르고 <b>다음</b>을 누르면 설치가 끝납니다. 마지막 화면에서 <b>지금 실행하기</b>를 켜 두면 바로 열립니다.</p></div>
+      <div class="card"><h3>실행하기</h3><p>다음부터는 바탕화면의 <b>운전 영상 편집기</b> 아이콘을 두 번 누릅니다. 시작 메뉴에서도 찾을 수 있습니다.</p></div>
     </div>
     <div class="note">
       <h3>"Windows의 PC 보호" 파란 창이 뜨면</h3>
-      <p>개인이 만든 무료 프로그램이라 인증서 서명이 없어서, 처음 실행할 때 이 창이 뜰 수 있습니다. 창 안의 <b>추가 정보</b>를 누르고 <b>실행</b>을 누르세요. 한 번만 하면 됩니다.</p>
+      <p>개인이 만든 무료 프로그램이라 인증서 서명이 없어서, 설치 파일을 처음 열 때 이 창이 뜰 수 있습니다. 창 안의 <b>추가 정보</b>를 누르고 <b>실행</b>을 누르세요. 한 번만 하면 됩니다.</p>
     </div>
-    <p class="req">필요한 것: Windows 10 또는 11(64비트), 유튜브 영상을 받을 때 인터넷 연결. <code>bin</code> 폴더는 실행 파일 옆에 그대로 두세요. zip 안에서 바로 실행하지 말고 꼭 압축을 푼 뒤 실행하세요.</p>
+    <p class="req">필요한 것: Windows 10 또는 11(64비트), 유튜브 영상을 받을 때 인터넷 연결. 지우려면 Windows <b>설정 → 앱</b>에서 "운전 영상 편집기"를 제거하세요. 설치 없이 쓰는 zip 판은 <a href="https://github.com/FunctionPointerXDD/SimpleEdit/releases">지난 버전</a> 페이지에 함께 있습니다(압축을 푼 폴더 안에서 실행).</p>
   </div>
 </section>
 
@@ -288,7 +288,7 @@ footer a{color:var(--sky)}
       <tr><td>번호판 가리기가 오래 걸려요</td><td>자른 구간이 길수록 오래 걸립니다. 2단계에서 꼭 필요한 부분만 남겨 보세요.</td></tr>
       <tr><td>자동 가리기가 놓친 곳이 있어요</td><td>저장 전에 재생해서 확인하고, 놓친 곳은 직접 네모를 그려 가리세요. 밤·비 장면이나 아주 먼 번호판은 놓치기 쉽습니다.</td></tr>
       <tr><td>저장한 파일이 어디 있는지 모르겠어요</td><td>4단계의 "저장 폴더 열기"를 누르세요. 처음 설정은 바탕화면입니다.</td></tr>
-      <tr><td>새 버전이 나왔는지 궁금해요</td><td>이 페이지의 내려받기 버튼은 늘 최신 버전을 받습니다. 새로 받아 압축을 풀고, 예전 폴더는 지워도 됩니다(받아 둔 영상과 설정은 따로 보관됩니다).</td></tr>
+      <tr><td>새 버전이 나왔는지 궁금해요</td><td>이 페이지의 내려받기 버튼은 늘 최신 버전을 받습니다. 새로 받아 설치하면 예전 버전 위에 덮어씁니다(받아 둔 영상과 설정은 그대로 남습니다).</td></tr>
     </table>
     <div class="note" style="margin-top:28px">
       <h3>영상 사용 전에 꼭 확인하세요</h3>
@@ -306,7 +306,7 @@ footer a{color:var(--sky)}
         <h3>문제 신고·건의</h3>
         <p><a href="https://github.com/FunctionPointerXDD/SimpleEdit/issues">GitHub Issues</a>에 남겨 주세요. 로그 파일(<code>%LOCALAPPDATA%\운전영상편집기\logs\app.log</code>)을 함께 올리면 원인을 찾기 쉽습니다.</p>
         <h3 class="gap">소스 코드와 라이선스</h3>
-        <p><a href="https://github.com/FunctionPointerXDD/SimpleEdit">GitHub 저장소</a> · 앱 코드는 <a href="https://github.com/FunctionPointerXDD/SimpleEdit/blob/main/LICENSE">MIT 라이선스</a>입니다. 함께 넣은 도구와 모델의 라이선스 전문은 zip 안의 <code>THIRD_PARTY_NOTICES.txt</code>에 있습니다.</p>
+        <p><a href="https://github.com/FunctionPointerXDD/SimpleEdit">GitHub 저장소</a> · 앱 코드는 <a href="https://github.com/FunctionPointerXDD/SimpleEdit/blob/main/LICENSE">MIT 라이선스</a>입니다. 함께 넣은 도구와 모델의 라이선스 전문은 설치 폴더의 <code>THIRD_PARTY_NOTICES.txt</code>에 있습니다.</p>
       </div>
       <div>
         <h3>함께 쓴 공개 소프트웨어와 데이터</h3>
@@ -337,7 +337,8 @@ footer a{color:var(--sky)}
     const res = await fetch('https://api.github.com/repos/FunctionPointerXDD/SimpleEdit/releases/latest', {headers: {Accept: 'application/vnd.github+json'}});
     if (!res.ok) return;
     const rel = await res.json();
-    const zip = (rel.assets || []).find((a) => /windows\.zip$/i.test(a.name));
+    const assets = rel.assets || [];
+    const zip = assets.find((a) => /windows-setup\.exe$/i.test(a.name)) || assets.find((a) => /windows\.zip$/i.test(a.name));
     if (!zip) return;
     btn.href = zip.browser_download_url;
     const mb = Math.round(zip.size / 1048576);

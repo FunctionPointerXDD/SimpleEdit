@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Windows 빌드 후 dist/에 폴더·zip 생성 (--no-zip)
+# Windows 빌드 후 dist/에 폴더·zip·설치 파일 생성 (--no-zip은 폴더만)
+# 설치 파일 버전은 VERSION 환경 변수, 없으면 가장 최근 git 태그
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -22,6 +23,11 @@ if [ ! -f "$root/tools/models/plate_yolox_tiny.onnx" ]; then
   echo "tools/models/plate_yolox_tiny.onnx가 없습니다 (scripts/plate로 학습한 ONNX를 넣어 주세요)" >&2
   exit 1
 fi
+if [ ! -x "$root/tools/nsis/usr/bin/makensis" ]; then
+  "$root/scripts/fetch-tools.sh" nsis
+fi
+version="${VERSION:-$(git -C "$root" describe --tags --abbrev=0 2>/dev/null || echo 0.0.0)}"
+version="${version#v}"
 command -v x86_64-w64-mingw32-gcc >/dev/null || {
   echo "mingw-w64가 필요합니다: sudo apt install gcc-mingw-w64-x86-64" >&2
   exit 1
@@ -53,5 +59,10 @@ if [ "${1:-}" != "--no-zip" ]; then
   # zip 명령은 한글 이름에 UTF-8 표시가 없어 Windows에서 깨짐
   (cd "$root/dist" && python3 -m zipfile -c "$name.zip" "$name")
   ls -lh "$root/dist/$name.zip"
+  setup="$root/dist/$name-설치.exe"
+  NSISDIR="$root/tools/nsis/usr/share/nsis" "$root/tools/nsis/usr/bin/makensis" -V2 \
+    -DVERSION="$version" -DSRC="$out" -DOUT="$setup" -DICON="$root/build/windows/icon.ico" \
+    "$root/scripts/installer.nsi"
+  ls -lh "$setup"
 fi
 echo "완료: $out"

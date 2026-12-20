@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 외부 도구를 tools/<windows|linux|ml|vcrt>/에 받는다.
+# 외부 도구를 tools/<windows|linux|ml|vcrt|nsis>/에 받는다.
 set -euo pipefail
 
 target="${1:-windows}"
@@ -83,8 +83,14 @@ vcrt)
   done
   out="$root/tools/windows"
   ;;
+nsis)
+  # 설치 프로그램 빌더. sudo 없이 Ubuntu 패키지를 tools/nsis에 푼다
+  (cd "$tmp" && apt-get download nsis nsis-common)
+  rm -rf "$out" && mkdir -p "$out"
+  for f in "$tmp"/*.deb; do dpkg -x "$f" "$out"; done
+  ;;
 *)
-  echo "사용법: $0 windows|linux|ml|vcrt" >&2; exit 1 ;;
+  echo "사용법: $0 windows|linux|ml|vcrt|nsis" >&2; exit 1 ;;
 esac
 
 ls -lh "$out"

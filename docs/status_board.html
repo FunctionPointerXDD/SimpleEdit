@@ -784,6 +784,7 @@
               <tr><td>외부 도구</td><td>yt-dlp, ffmpeg, ffprobe</td><td>+ deno.exe</td><td>최신 yt-dlp의 YouTube 추출에 JS 런타임 필요</td></tr>
               <tr><td>로컬 영상</td><td>MP4 선택</td><td>mp4·mov·m4v·mkv, H.264 8비트가 아니면 720p 미리보기 변환 (저장은 원본에서)</td><td>휴대폰 HEVC·10비트는 WebView2에서 재생 불가</td></tr>
               <tr><td>배포 zip</td><td>zip 하나 (실행 파일 + bin\)</td><td>같은 구성, 단 <code>python3 -m zipfile</code>로 생성</td><td>Linux <code>zip</code>은 한글 이름을 Windows가 못 읽음 (실측)</td></tr>
+              <tr><td>설치 파일</td><td>zip 하나, 바로가기는 수동</td><td>NSIS 설치 파일 추가(12-20): 사용자 폴더 설치, 바탕화면·시작 메뉴 아이콘, 앱 제거 항목. zip도 유지</td><td>exe만 바탕화면으로 옮기면 bin\을 못 찾아 실행이 안 됨</td></tr>
               <tr><td>압축 안 풀고 실행</td><td>-</td><td>도구가 없고 exe가 임시 폴더나 .zip 경로 안이면 "압축을 풀지 않고 실행하셨습니다 … 압축 풀기 후 실행" 안내</td><td>사용자 요청. 탐색기에서 zip 안 exe를 바로 실행하면 bin\ 없이 임시 폴더에서 실행됨</td></tr>
               <tr><td>자동 인식</td><td>7장 비범위</td><td>9장 2차 범위로 이동, 브랜치에서 진행</td><td>사용자 결정 (2026-09-28)</td></tr>
               <tr><td>추론 런타임·모델</td><td>(9장 초안) opencv/yolox 검토</td><td>ONNX Runtime 1.29.0 + YuNet(얼굴), YOLOX-Tiny(번호판, 예정)</td><td>사용자 결정. Apache-2.0·MIT만 사용</td></tr>

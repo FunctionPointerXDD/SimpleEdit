@@ -125,7 +125,7 @@ ffmpeg -y -ss <시작> -i source.mp4 -t <길이> -map 0:v:0 -map 0:a? \
 | 오류 처리 | 잘못된 주소, 네트워크 끊김, 디스크 공간 부족, 도구 실행 실패를 각각 쉬운 문장으로 안내하고 해당 단계에 머무름 |
 | 로그 | `%LOCALAPPDATA%\운전영상편집기\logs\app.log`에 외부 명령과 stderr 기록. 지원 요청 시 이 파일만 받으면 원인 파악 가능 |
 | 작업 파일 | 원본 영상은 `%LOCALAPPDATA%\운전영상편집기\work\`에 저장, 앱 시작 시 7일 지난 파일 삭제 |
-| 배포 (MVP) | 설치 파일 없이 zip 하나: 실행 파일 + `bin/` 폴더. 바탕화면 바로가기는 수동 생성. WebView2 런타임이 없으면 Wails 기본 안내를 따름 |
+| 배포 | 설치 파일(NSIS, `scripts/installer.nsi`): 관리자 권한 없이 `%LOCALAPPDATA%\Programs\운전영상편집기`에 설치, 바탕화면·시작 메뉴 아이콘과 앱 제거 항목 생성(2026-12-20 추가). 같은 구성의 zip(실행 파일 + `bin/`)도 함께 배포. WebView2 런타임이 없으면 Wails 기본 안내를 따름 |
 | 대상 OS | Windows 10/11 64비트 |
 
 ## 7. 범위 제외 (MVP 이후)
